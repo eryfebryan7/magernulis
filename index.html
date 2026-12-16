@@ -52,6 +52,7 @@ input[type=color]{width:56px;height:38px;padding:2px;border:1.5px solid var(--ln
 #hasil img{display:block;width:100%;height:auto;border:1px solid var(--ln);border-radius:6px;margin:6px 0 16px;background:#fff}
 .hid{display:none}
 details summary{cursor:pointer;color:var(--mut)}
+a.dl{display:inline-block;margin:0 0 6px 10px;color:var(--ac);font-weight:600}
 #tpl img{display:block;width:100%;height:auto;border:1px solid var(--ln);border-radius:6px;margin:6px 0 16px;background:#fff}
 @media print{h1,p.lead,.tabs,.nop{display:none!important}body{background:#fff}main{padding:0;max-width:none}#tpl img{border:0;margin:0;border-radius:0;page-break-after:always}}
 </style>
@@ -108,8 +109,9 @@ details summary{cursor:pointer;color:var(--mut)}
 <div class="card nop">
 <h2>Langkah 1: Cetak lembar tulis</h2>
 <p>Lembar ini berisi kotak untuk tiap huruf, angka, dan tanda baca. Tiap karakter punya 5 kotak untuk 5 variasi. Totalnya <span id="np"></span> lembar A4.</p>
-<button class="p" id="bl">Buat lembar</button>
-<p class="msg">Cara mencetak: di halaman artifact ini pakai menu Export lalu pilih PDF, kemudian cetak PDF-nya. Atau tekan lama gambar untuk menyimpannya dan cetak dari galeri. Pakai kertas A4. Ukuran cetak tidak perlu pas, yang penting 4 kotak hitam di pojok ikut tercetak.</p>
+<button class="p" id="bl">Buat lembar dan unduh PDF</button>
+<button id="dlimg">Unduh sebagai gambar</button>
+<p class="msg">Setelah tombol ditekan, PDF berisi semua lembar langsung terunduh. Cetak PDF itu di kertas A4. Ukuran cetak tidak perlu pas, yang penting 4 kotak hitam di pojok ikut tercetak.</p>
 </div>
 <div id="tpl"></div>
 <div class="card nop">
@@ -238,7 +240,7 @@ else if(it.ch.trim()){c.fillStyle=color;c.font=(xh*2)+'px cursive';c.fillText(it
 }});
 const im=document.createElement('img');im.src=(efek?scan(cv):cv).toDataURL(efek?'image/jpeg':'image/png',.92);im.alt='Halaman '+(p+1)+' tulisan tangan';
 const cap=document.createElement('p');cap.className='msg';cap.textContent='Halaman '+(p+1)+' (tekan lama atau klik kanan gambar untuk menyimpan)';
-$('hasil').append(cap,im);
+const dl=document.createElement('a');dl.href=im.src;dl.download='tulisan-halaman-'+(p+1)+(efek?'.jpg':'.png');dl.textContent='Unduh halaman '+(p+1);dl.className='dl';$('hasil').append(cap,dl,im);
 }
 if(miss.size)say('msg2','Selesai. Karakter ini belum kamu tulis, jadi dipakai huruf pengganti: '+[...miss].join(' ')+'. Tulis dulu di tab 1 supaya lebih natural.','er');
 else say('msg2','Selesai. Tekan buat lagi untuk hasil dengan variasi huruf yang berbeda.','ok');
@@ -247,7 +249,7 @@ const CH=Object.values(GROUPS).join(''),NV=5,PW=1240,PH=1754,CS=150,COLS=7,ROWS=
 $('np').textContent=NP;for(let i=1;i<=NP;i++){const o=document.createElement('option');o.value=i;o.textContent=i;$('hal').appendChild(o)}
 function cellOf(k){const q=k%PER;return{x:GX+(q%COLS)*CS,y:GY+Math.floor(q/COLS)*CS,ch:CH[Math.floor(k/NV)],n:k%NV+1}}
 $('bl').onclick=()=>{
-const box=$('tpl');box.innerHTML='';
+const box=$('tpl');box.innerHTML='';TPLC.length=0;
 for(let p=0;p<NP;p++){
 const cv=document.createElement('canvas');cv.width=PW;cv.height=PH;const c=cv.getContext('2d');
 c.fillStyle='#fff';c.fillRect(0,0,PW,PH);
@@ -261,8 +263,8 @@ c.strokeStyle='#cdd4e6';c.lineWidth=2;c.setLineDash([]);c.strokeRect(x,y,CS,CS);
 c.setLineDash([]);c.strokeStyle='#b4c0e8';c.lineWidth=3;c.beginPath();c.moveTo(x,y+CS*.7);c.lineTo(x+CS,y+CS*.7);c.stroke();
 c.fillStyle='#b9c1d8';c.font='20px sans-serif';c.fillText(q.ch,x+8,y+24);c.fillText(String(q.n),x+CS-18,y+24);
 }
-const im=document.createElement('img');im.src=cv.toDataURL('image/png');im.alt='Lembar tulis '+(p+1);box.appendChild(im);
-}};
+const im=document.createElement('img');im.src=cv.toDataURL('image/png');im.alt='Lembar tulis '+(p+1);box.appendChild(im);TPLC.push(cv);
+}unduhPDF();};
 
 $('baca').onclick=async()=>{
 const f=$('foto').files[0];if(!f){say('msg3','Pilih foto atau hasil scan dulu.','er');return}
@@ -329,6 +331,29 @@ let g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'rgba(255,255,255,.08)');
 g=x.createRadialGradient(w/2,h/2,Math.min(w,h)*.35,w/2,h/2,Math.max(w,h)*.8);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.16)');x.fillStyle=g;x.fillRect(0,0,w,h);
 const id=x.getImageData(0,0,w,h),d=id.data;for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*14;d[i]+=n;d[i+1]+=n;d[i+2]+=n}
 x.putImageData(id,0,0);return o}
+const TPLC=[];
+function unduh(blob,nama){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nama;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+async function bikinPDF(cvs){
+const enc=new TextEncoder(),parts=[],off=[];let len=0;
+const add=x=>{const u=typeof x==='string'?enc.encode(x):x;parts.push(u);len+=u.length};
+const n=cvs.length;add('%PDF-1.4\n');
+const obj=(i,body)=>{off[i]=len;add(i+' 0 obj\n');for(const b of body)add(b);add('\nendobj\n')};
+obj(1,['<< /Type /Catalog /Pages 2 0 R >>']);
+obj(2,['<< /Type /Pages /Count '+n+' /Kids ['+cvs.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>']);
+for(let i=0;i<n;i++){
+const b=await new Promise(r=>cvs[i].toBlob(r,'image/jpeg',.92)),d=new Uint8Array(await b.arrayBuffer());
+const p=3+i*3,ct='q 595 0 0 842 0 0 cm /Im0 Do Q';
+obj(p,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 '+(p+2)+' 0 R >> >> /Contents '+(p+1)+' 0 R >>']);
+obj(p+1,['<< /Length '+ct.length+' >>\nstream\n'+ct+'\nendstream']);
+obj(p+2,['<< /Type /XObject /Subtype /Image /Width '+cvs[i].width+' /Height '+cvs[i].height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+d.length+' >>\nstream\n',d,'\nendstream']);
+}
+const xr=len,tot=3*n+3;let x='xref\n0 '+tot+'\n0000000000 65535 f \n';
+for(let i=1;i<tot;i++)x+=String(off[i]).padStart(10,'0')+' 00000 n \n';
+add(x+'trailer\n<< /Size '+tot+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF');
+return new Blob(parts,{type:'application/pdf'})}
+async function unduhPDF(){if(TPLC.length)unduh(await bikinPDF(TPLC),'lembar-tulis.pdf')}
+$('dlimg').onclick=async()=>{if(!TPLC.length){say('msg3','Tekan Buat lembar dulu.','er');return}
+for(let i=0;i<TPLC.length;i++){const b=await new Promise(r=>TPLC[i].toBlob(r,'image/png'));unduh(b,'lembar-tulis-'+(i+1)+'.png');await new Promise(r=>setTimeout(r,700))}};
 all();
 </script>
 </body>
