@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Tulisan Tanganku</title>
+<meta name="claude:search" content="Alat untuk mengubah teks ketikan menjadi gambar halaman kertas yang terlihat ditulis tangan. Pengguna menggambar tiap huruf, angka, dan tanda baca dengan jari atau mouse, bisa menyimpan beberapa variasi per huruf, lalu mengetik teks dan mendapat halaman bergaris dengan huruf acak yang sedikit berbeda tiap kali. Mirip handwriting generator atau font tulisan tangan sendiri.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--bg:#eef2f8;--card:#fff;--tx:#18213b;--mut:#5d6785;--ln:#cfd8ea;--ac:#2745d6;--acx:#fff;--ok:#1b7a4b;--er:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111729;--card:#1a2340;--tx:#e8ecf8;--mut:#9aa5c7;--ln:#30406b;--ac:#7f97ff;--acx:#0d1430;--ok:#6ad39b;--er:#ff8a80}}
+:root[data-theme="dark"]{--bg:#111729;--card:#1a2340;--tx:#e8ecf8;--mut:#9aa5c7;--ln:#30406b;--ac:#7f97ff;--acx:#0d1430;--ok:#6ad39b;--er:#ff8a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Figtree,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+h1{font:800 clamp(28px,6vw,42px)/1.1 "Bricolage Grotesque",Figtree,sans-serif;margin:8px 0 6px}
+h2{font:600 20px "Bricolage Grotesque",Figtree,sans-serif;margin:0 0 10px}
+p.lead{color:var(--mut);margin:0 0 18px;max-width:60ch}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px;margin-bottom:14px}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+button{background:var(--card);border:1.5px solid var(--ln);border-radius:10px;padding:9px 14px;cursor:pointer}
+button:hover{border-color:var(--ac)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button.p{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
+button.on{border-color:var(--ac);background:var(--ac);color:var(--acx)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:10px}
+.grid button{padding:8px 0;font-size:18px;position:relative}
+.grid button.sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.grid button i{position:absolute;top:1px;right:4px;font:600 11px Figtree,sans-serif;color:var(--ok)}
+.grid button.kosong i{color:var(--mut)}
+.ed{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:18px}
+@media(max-width:640px){.ed{grid-template-columns:1fr}}
+.cv{position:relative;width:100%;max-width:320px;aspect-ratio:1;border:1.5px solid var(--ln);border-radius:10px;background:#fff;overflow:hidden}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%}
+#ink{touch-action:none;cursor:crosshair}
+.vs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.vs div{position:relative;background:#fff;border:1px solid var(--ln);border-radius:8px;width:64px;height:64px}
+.vs img{width:100%;height:100%;object-fit:contain}
+.vs button{position:absolute;top:-8px;right:-8px;padding:0;width:22px;height:22px;border-radius:50%;line-height:1;font-size:13px}
+.msg{min-height:1.5em;color:var(--mut);margin:8px 0 0}
+.msg.er{color:var(--er)}.msg.ok{color:var(--ok)}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
+textarea{width:100%;min-height:170px;padding:12px;border:1.5px solid var(--ln);border-radius:10px;background:var(--bg);resize:vertical}
+select,input[type=number]{padding:8px;border:1.5px solid var(--ln);border-radius:10px;background:var(--card)}
+input[type=color]{width:56px;height:38px;padding:2px;border:1.5px solid var(--ln);border-radius:10px;background:var(--card)}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+#hasil img{display:block;width:100%;height:auto;border:1px solid var(--ln);border-radius:6px;margin:6px 0 16px;background:#fff}
+.hid{display:none}
+details summary{cursor:pointer;color:var(--mut)}
+#tpl img{display:block;width:100%;height:auto;border:1px solid var(--ln);border-radius:6px;margin:6px 0 16px;background:#fff}
+@media print{h1,p.lead,.tabs,.nop{display:none!important}body{background:#fff}main{padding:0;max-width:none}#tpl img{border:0;margin:0;border-radius:0;page-break-after:always}}
+</style>
+</head>
+<body>
+<main>
+<h1>Tulisan Tanganku</h1>
+<p class="lead">Tulis tiap huruf dengan tanganmu sendiri, simpan beberapa versi per huruf, lalu ketik teks apa saja. Hasilnya halaman yang terlihat ditulis tangan, dan tiap huruf dipilih acak dari versi yang kamu buat.</p>
+
+<div class="tabs">
+<button id="t1" class="on">1a. Tulis di layar</button>
+<button id="t3">1b. Tulis di kertas</button>
+<button id="t2">2. Buat tulisan</button>
+</div>
+
+<section id="p1">
+<div class="card">
+<div class="row" id="grp"></div>
+<div class="grid" id="grid"></div>
+<p class="msg" id="stat"></p>
+</div>
+<div class="card">
+<h2>Menulis huruf: <span id="nm"></span></h2>
+<div class="ed">
+<div>
+<div class="cv"><canvas id="gd" width="300" height="300"></canvas><canvas id="ink" width="300" height="300" tabindex="0" aria-label="Kotak menulis huruf"></canvas></div>
+<p class="msg" style="margin-top:6px">Tulis satu huruf saja, bertumpu di garis. Huruf seperti g, j, p, q, y boleh turun melewati garis.</p>
+</div>
+<div>
+<div class="row">
+<button class="p" id="simpan">Simpan sebagai variasi</button>
+<button id="hapus">Hapus coretan</button>
+</div>
+<div class="row" style="margin-top:8px">
+<button id="prev">Huruf sebelumnya</button>
+<button id="next">Huruf berikutnya</button>
+</div>
+<p class="msg" id="msg"></p>
+<strong>Variasi tersimpan</strong>
+<div class="vs" id="vs"></div>
+<p style="color:var(--mut);font-size:14px;margin:10px 0 0">Saran: buat 3 sampai 5 variasi tiap huruf. Makin banyak, makin natural.</p>
+</div>
+</div>
+</div>
+<details class="card">
+<summary>Cadangan data (supaya tulisanmu tidak hilang)</summary>
+<p style="color:var(--mut);font-size:14px">Huruf disimpan di browser ini saja. Salin teks cadangan di bawah dan simpan di catatan. Untuk memulihkan, tempel lagi lalu tekan Pulihkan.</p>
+<div class="row"><button id="bkA">Tampilkan cadangan</button><button id="bkB">Pulihkan dari kotak</button></div>
+<textarea id="bk" style="min-height:90px;margin-top:8px" placeholder="Teks cadangan muncul di sini"></textarea>
+</details>
+</section>
+
+<section id="p3" class="hid">
+<div class="card nop">
+<h2>Langkah 1: Cetak lembar tulis</h2>
+<p>Lembar ini berisi kotak untuk tiap huruf, angka, dan tanda baca. Tiap karakter punya 5 kotak untuk 5 variasi. Totalnya <span id="np"></span> lembar A4.</p>
+<button class="p" id="bl">Buat lembar</button>
+<p class="msg">Cara mencetak: di halaman artifact ini pakai menu Export lalu pilih PDF, kemudian cetak PDF-nya. Atau tekan lama gambar untuk menyimpannya dan cetak dari galeri. Pakai kertas A4. Ukuran cetak tidak perlu pas, yang penting 4 kotak hitam di pojok ikut tercetak.</p>
+</div>
+<div id="tpl"></div>
+<div class="card nop">
+<h2>Langkah 2: Tulis, lalu foto</h2>
+<p>Isi kotak dengan pulpen atau spidol hitam. Satu huruf per kotak, bagian bawah huruf bertumpu di garis tebal. Lalu foto lembarnya dari atas, cahaya merata, dan pastikan 4 kotak hitam di pojok kelihatan semua. Foto lembar satu per satu.</p>
+<div class="set">
+<label>Foto atau hasil scan<input type="file" id="foto" accept="image/*"></label>
+<label>Ini lembar ke-<select id="hal"></select></label>
+</div>
+<label style="flex-direction:row;align-items:center;gap:8px;margin-bottom:12px"><input type="checkbox" id="ganti" checked> Ganti variasi lama untuk huruf di lembar ini</label>
+<button class="p" id="baca">Baca tulisanku</button>
+<p class="msg" id="msg3"></p>
+</div>
+</section>
+
+<section id="p2" class="hid">
+<div class="card">
+<label>Teks yang ingin ditulis
+<textarea id="teks" placeholder="Ketik atau tempel teksmu di sini...">Halo, ini contoh tulisan tanganku. Setiap huruf dipilih dari variasi yang sudah aku tulis sendiri.</textarea></label>
+<div class="set">
+<label>Ukuran tulisan<select id="ukuran"><option value="11">Kecil</option><option value="13" selected>Sedang</option><option value="16">Besar</option></select></label>
+<label>Jarak antar baris<select id="jarak"><option value="28">Rapat</option><option value="32" selected>Normal</option><option value="38">Lebar</option></select></label>
+<label>Jenis kertas<select id="kertas"><option value="folio" selected>Folio bergaris (seperti fotokopi)</option><option value="garis">Bergaris</option><option value="kotak">Kotak-kotak</option><option value="polos">Polos</option></select></label>
+<label>Warna tinta<input type="color" id="warna" value="#1f3a9e"></label>
+<label>Tingkat variasi<input type="range" id="variasi" min="0" max="100" value="60"></label>
+<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="efek" checked> Efek tinta pulpen dan hasil scan</label>
+</div>
+<button class="p" id="buat">Buat tulisan</button>
+<p class="msg" id="msg2"></p>
+</div>
+<div id="hasil"></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const GROUPS={'Huruf kecil':'abcdefghijklmnopqrstuvwxyz','Huruf besar':'ABCDEFGHIJKLMNOPQRSTUVWXYZ','Angka':'0123456789','Tanda baca':'.,?!:;-()\'"/%&+='};
+let G={},grp='Huruf kecil',cur='a';
+try{G=JSON.parse(localStorage.getItem('tt1')||'{}')||{}}catch(e){G={}}
+function simpanData(){try{localStorage.setItem('tt1',JSON.stringify(G));return true}catch(e){say('msg','Penyimpanan di browser penuh atau tidak tersedia. Salin cadangan supaya data aman.','er');return false}}
+function say(id,t,k){const m=$(id);m.textContent=t;m.className='msg '+(k||'')}
+function tab(n){[1,2,3].forEach(i=>{$('p'+i).classList.toggle('hid',n!==i);$('t'+i).classList.toggle('on',n===i)})}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);
+
+function drawGuide(){const c=$('gd').getContext('2d');c.clearRect(0,0,300,300);c.font='11px sans-serif';c.fillStyle='#8a93ad';
+[[210,'garis tulis: huruf bertumpu di sini',0]].forEach(([y,t,d])=>{c.beginPath();c.setLineDash(d?[5,5]:[]);c.strokeStyle=d?'#b7c1dc':'#4d63c9';c.lineWidth=d?1:2;c.moveTo(0,y);c.lineTo(300,y);c.stroke();c.fillText(t,6,y-4)});}
+drawGuide();
+const ink=$('ink'),ic=ink.getContext('2d');ic.lineCap='round';ic.lineJoin='round';ic.strokeStyle='#000';ic.fillStyle='#000';
+let dr=false,lx=0,ly=0;
+function pos(e){const r=ink.getBoundingClientRect();return[(e.clientX-r.left)*300/r.width,(e.clientY-r.top)*300/r.height]}
+ink.onpointerdown=e=>{dr=true;ink.setPointerCapture(e.pointerId);[lx,ly]=pos(e);ic.beginPath();ic.arc(lx,ly,3.5,0,7);ic.fill();e.preventDefault()};
+ink.onpointermove=e=>{if(!dr)return;const[x,y]=pos(e);ic.lineWidth=(e.pointerType==='pen'&&e.pressure)?3+e.pressure*8:7;ic.beginPath();ic.moveTo(lx,ly);ic.lineTo(x,y);ic.stroke();lx=x;ly=y};
+ink.onpointerup=ink.onpointercancel=()=>{dr=false};
+$('hapus').onclick=()=>{ic.clearRect(0,0,300,300);say('msg','')};
+
+function grid(){
+$('grp').innerHTML='';
+Object.keys(GROUPS).forEach(k=>{const b=document.createElement('button');b.textContent=k;if(k===grp)b.className='on';b.onclick=()=>{grp=k;cur=GROUPS[k][0];all()};$('grp').appendChild(b)});
+$('grid').innerHTML='';
+[...GROUPS[grp]].forEach(ch=>{const n=(G[ch]||[]).length;const b=document.createElement('button');b.textContent=ch;b.className=(ch===cur?'sel ':'')+(n?'':'kosong');b.setAttribute('aria-label','Huruf '+ch+', '+n+' variasi');b.innerHTML=ch.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'<i>'+(n||'')+'</i>';b.onclick=()=>{cur=ch;all()};$('grid').appendChild(b)});
+let tot=0,bs=0;Object.values(G).forEach(a=>{if(a.length){bs++;tot+=a.length}});
+say('stat',bs+' karakter sudah ditulis, '+tot+' variasi tersimpan.');
+}
+function variants(){
+$('nm').textContent='"'+cur+'"';$('vs').innerHTML='';
+(G[cur]||[]).forEach((v,i)=>{const d=document.createElement('div');const im=document.createElement('img');im.src=v.u;im.alt='Variasi '+(i+1);const x=document.createElement('button');x.textContent='×';x.setAttribute('aria-label','Hapus variasi '+(i+1));x.onclick=()=>{G[cur].splice(i,1);if(!G[cur].length)delete G[cur];simpanData();all()};d.append(im,x);$('vs').appendChild(d)});
+}
+function all(){grid();variants()}
+function step(d){const s=GROUPS[grp];let i=s.indexOf(cur)+d;if(i>=s.length){const k=Object.keys(GROUPS);grp=k[(k.indexOf(grp)+1)%k.length];cur=GROUPS[grp][0]}else if(i<0){const k=Object.keys(GROUPS);grp=k[(k.indexOf(grp)+k.length-1)%k.length];cur=GROUPS[grp].slice(-1)}else cur=s[i];ic.clearRect(0,0,300,300);say('msg','');all()}
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
+
+$('simpan').onclick=()=>{
+const d=ic.getImageData(0,0,300,300).data;let a=300,b=-1;
+for(let y=0;y<300;y++)for(let x=0;x<300;x++)if(d[(y*300+x)*4+3]>20){if(x<a)a=x;if(x>b)b=x}
+if(b<0){say('msg','Kotaknya masih kosong. Tulis hurufnya dulu.','er');return}
+const x0=Math.max(0,a-6),x1=Math.min(299,b+6),w=x1-x0+1;
+const c=document.createElement('canvas');c.width=w;c.height=300;c.getContext('2d').drawImage(ink,x0,0,w,300,0,0,w,300);
+(G[cur]=G[cur]||[]).push({u:c.toDataURL('image/png'),w});
+if(simpanData())say('msg','Tersimpan. Tulis lagi untuk variasi berikutnya, atau pilih huruf lain.','ok');
+ic.clearRect(0,0,300,300);all();
+};
+
+$('bkA').onclick=()=>{$('bk').value=JSON.stringify(G)};
+$('bkB').onclick=()=>{try{const o=JSON.parse($('bk').value);if(!o||typeof o!=='object')throw 0;G=o;simpanData();all();say('stat','Cadangan dipulihkan.','ok')}catch(e){say('stat','Teks cadangan tidak valid.','er')}};
+
+const tc={};
+async function getG(v,color){const k=color+v.u;if(tc[k])return tc[k];const im=new Image();im.src=v.u;await im.decode();const c=document.createElement('canvas');c.width=v.w;c.height=300;const x=c.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=color;x.fillRect(0,0,v.w,300);return tc[k]=c}
+
+$('buat').onclick=async()=>{
+const text=$('teks').value;
+if(!Object.keys(G).length){say('msg2','Belum ada huruf yang kamu tulis. Mulai dari tab "1. Tulis huruf".','er');return}
+if(!text.trim()){say('msg2','Isi teksnya dulu.','er');return}
+say('msg2','Sedang membuat...');
+const xh=+$('ukuran').value,kertas=$('kertas').value,ls=kertas==='folio'?26.6:+$('jarak').value,vr=$('variasi').value/100,color=$('warna').value;
+const fol=kertas==='folio',efek=$('efek').checked,s0=(fol?xh*.8:xh)/60,W=794,H=fol?1218:1123,L=fol?46:78,R=W-30,T=fol?137:90,B=fol?1160:H-50,miss=new Set(),last={};
+async function mk(ch){
+const vs=G[ch];const sc=s0*(1+(Math.random()-.5)*.12*vr);let g=null,w;
+if(vs&&vs.length){let i=Math.floor(Math.random()*vs.length);if(vs.length>1&&i===last[ch])i=(i+1+Math.floor(Math.random()*(vs.length-1)))%vs.length;last[ch]=i;g=await getG(vs[i],color);w=g.width*sc}
+else{miss.add(ch);w=xh*.6}
+return{ch,g,w,sc,dy:(Math.random()-.5)*3*vr,rot:(Math.random()-.5)*.1*vr,gap:xh*.12*(1+(Math.random()-.5)*.8*vr)};
+}
+const lines=[];
+for(const p of text.split('\n')){
+let line=[],x=L;
+for(const w of p.split(' ')){
+if(!w){x+=xh*.9;continue}
+const its=[];let ww=0;
+for(const ch of w){const it=await mk(ch);its.push(it);ww+=it.w+it.gap}
+if(line.length&&x+ww>R){lines.push(line);line=[];x=L}
+for(const it of its){line.push({it,x});x+=it.w+it.gap}
+x+=xh*.9*(1+(Math.random()-.5)*.5*vr);
+}
+lines.push(line);
+}
+const per=Math.floor((B-T)/ls)+1;$('hasil').innerHTML='';
+for(let p=0;p*per<lines.length;p++){
+const cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;const c=cv.getContext('2d');c.scale(2,2);
+c.fillStyle=fol?'#f3f3f5':'#fdfdfb';c.fillRect(0,0,W,H);
+if(fol)folio(c,W,H);else if(kertas!=='polos'){c.strokeStyle='#bccbe6';c.lineWidth=1;for(let y=T+4;y<H-20;y+=ls){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+if(kertas==='kotak'){for(let x=L-12;x<W;x+=ls){c.beginPath();c.moveTo(x,T+4-ls);c.lineTo(x,H-20);c.stroke()}}
+else{c.strokeStyle='#e9a3a3';c.beginPath();c.moveTo(L-14,0);c.lineTo(L-14,H);c.stroke()}}
+lines.slice(p*per,(p+1)*per).forEach((line,i)=>{
+const base=T+i*ls+(Math.random()-.5)*1.6*vr;
+for(const{it,x}of line){
+if(it.g){c.save();c.translate(x,base+it.dy);c.rotate(it.rot);if(efek){c.globalCompositeOperation='multiply';c.globalAlpha=.8+Math.random()*.2}c.drawImage(efek?pen(it.g):it.g,0,-210*it.sc,it.g.width*it.sc,300*it.sc);c.restore()}
+else if(it.ch.trim()){c.fillStyle=color;c.font=(xh*2)+'px cursive';c.fillText(it.ch,x,base)}
+}});
+const im=document.createElement('img');im.src=(efek?scan(cv):cv).toDataURL(efek?'image/jpeg':'image/png',.92);im.alt='Halaman '+(p+1)+' tulisan tangan';
+const cap=document.createElement('p');cap.className='msg';cap.textContent='Halaman '+(p+1)+' (tekan lama atau klik kanan gambar untuk menyimpan)';
+$('hasil').append(cap,im);
+}
+if(miss.size)say('msg2','Selesai. Karakter ini belum kamu tulis, jadi dipakai huruf pengganti: '+[...miss].join(' ')+'. Tulis dulu di tab 1 supaya lebih natural.','er');
+else say('msg2','Selesai. Tekan buat lagi untuk hasil dengan variasi huruf yang berbeda.','ok');
+};
+const CH=Object.values(GROUPS).join(''),NV=5,PW=1240,PH=1754,CS=150,COLS=7,ROWS=10,PER=COLS*ROWS,GX=(PW-COLS*CS)/2,GY=140,NP=Math.ceil(CH.length*NV/PER);
+$('np').textContent=NP;for(let i=1;i<=NP;i++){const o=document.createElement('option');o.value=i;o.textContent=i;$('hal').appendChild(o)}
+function cellOf(k){const q=k%PER;return{x:GX+(q%COLS)*CS,y:GY+Math.floor(q/COLS)*CS,ch:CH[Math.floor(k/NV)],n:k%NV+1}}
+$('bl').onclick=()=>{
+const box=$('tpl');box.innerHTML='';
+for(let p=0;p<NP;p++){
+const cv=document.createElement('canvas');cv.width=PW;cv.height=PH;const c=cv.getContext('2d');
+c.fillStyle='#fff';c.fillRect(0,0,PW,PH);
+c.fillStyle='#000';[[60,60],[PW-60,60],[60,PH-60],[PW-60,PH-60]].forEach(([x,y])=>c.fillRect(x-28,y-28,56,56));
+c.fillStyle='#444';c.font='24px sans-serif';
+c.fillText('Tulisanku, lembar '+(p+1)+' dari '+NP+'. Tulis SATU huruf saja per kotak, bertumpu di garis.',110,95);c.font='20px sans-serif';c.fillText('Huruf g, j, p, q, y boleh turun melewati garis. Jangan menulis huruf yang sama berulang dalam satu kotak.',110,125);c.font='24px sans-serif';
+c.fillText('Jangan dipotong. Foto seluruh lembar, 4 kotak hitam di pojok harus ikut terlihat.',110,PH-48);
+for(let k=p*PER;k<Math.min((p+1)*PER,CH.length*NV);k++){
+const q=cellOf(k),x=q.x,y=q.y;
+c.strokeStyle='#cdd4e6';c.lineWidth=2;c.setLineDash([]);c.strokeRect(x,y,CS,CS);
+c.setLineDash([]);c.strokeStyle='#b4c0e8';c.lineWidth=3;c.beginPath();c.moveTo(x,y+CS*.7);c.lineTo(x+CS,y+CS*.7);c.stroke();
+c.fillStyle='#b9c1d8';c.font='20px sans-serif';c.fillText(q.ch,x+8,y+24);c.fillText(String(q.n),x+CS-18,y+24);
+}
+const im=document.createElement('img');im.src=cv.toDataURL('image/png');im.alt='Lembar tulis '+(p+1);box.appendChild(im);
+}};
+
+$('baca').onclick=async()=>{
+const f=$('foto').files[0];if(!f){say('msg3','Pilih foto atau hasil scan dulu.','er');return}
+const pg=+$('hal').value-1;say('msg3','Membaca foto...');
+const im=new Image(),url=URL.createObjectURL(f);im.src=url;
+try{await im.decode()}catch(e){say('msg3','Foto tidak bisa dibuka.','er');return}
+const r=Math.min(1,3000/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*r),h=Math.round(im.naturalHeight*r);
+const fc=document.createElement('canvas');fc.width=w;fc.height=h;const fx=fc.getContext('2d',{willReadFrequently:true});fx.drawImage(im,0,0,w,h);URL.revokeObjectURL(url);
+const d=fx.getImageData(0,0,w,h).data,Y=new Uint8Array(w*h);
+for(let i=0;i<w*h;i++)Y[i]=(d[i*4]*77+d[i*4+1]*150+d[i*4+2]*29)>>8;
+const hs=new Uint32Array(256);let n=0;for(let i=0;i<w*h;i+=7){hs[Y[i]]++;n++}
+let ac=0,pap=255;for(let t=0;t<256;t++){ac+=hs[t];if(ac>=n*.9){pap=t;break}}
+const ds=Math.max(1,Math.round(Math.max(w,h)/1000)),dw=Math.floor(w/ds),dh=Math.floor(h/ds),B=new Uint8Array(dw*dh);
+for(let y=0;y<dh;y++)for(let x=0;x<dw;x++)B[y*dw+x]=Y[y*ds*w+x*ds]<pap*.4?1:0;
+const lab=new Int32Array(dw*dh),st=new Int32Array(dw*dh),cands=[];let nl=0;
+for(let s=0;s<dw*dh;s++){if(!B[s]||lab[s])continue;nl++;let sp=0;st[sp++]=s;lab[s]=nl;let a=0,mnx=dw,mxx=0,mny=dh,mxy=0,sx=0,sy=0;
+while(sp){const q=st[--sp],x=q%dw,y=(q-x)/dw;a++;sx+=x;sy+=y;if(x<mnx)mnx=x;if(x>mxx)mxx=x;if(y<mny)mny=y;if(y>mxy)mxy=y;
+if(x>0&&B[q-1]&&!lab[q-1]){lab[q-1]=nl;st[sp++]=q-1}
+if(x<dw-1&&B[q+1]&&!lab[q+1]){lab[q+1]=nl;st[sp++]=q+1}
+if(y>0&&B[q-dw]&&!lab[q-dw]){lab[q-dw]=nl;st[sp++]=q-dw}
+if(y<dh-1&&B[q+dw]&&!lab[q+dw]){lab[q+dw]=nl;st[sp++]=q+dw}}
+const bw=mxx-mnx+1,bh=mxy-mny+1;
+if(bw>=10&&bw<=dw*.2&&bh>=10&&bh<=dh*.2&&bw/bh>.6&&bw/bh<1.6&&a/(bw*bh)>.8)cands.push({x:sx/a*ds,y:sy/a*ds});}
+const pick=(cx,cy)=>{let b=null,bd=1e18;for(const c of cands){const q=(c.x-cx)**2+(c.y-cy)**2;if(q<bd){bd=q;b=c}}return b};
+const TL=pick(0,0),TR=pick(w,0),BL=pick(0,h),BR=pick(w,h);
+if(!TL||!TR||!BL||!BR||new Set([TL,TR,BL,BR]).size<4){say('msg3','Empat kotak hitam di pojok kertas tidak terdeteksi. Foto seluruh kertas dari atas (posisi berdiri/portrait), jangan terpotong, dan usahakan cahaya merata.','er');return}
+const mp=(tx,ty)=>{const u=(tx-60)/(PW-120),v=(ty-60)/(PH-120),a=(1-u)*(1-v),b=u*(1-v),c=(1-u)*v,e=u*v;return[a*TL.x+b*TR.x+c*BL.x+e*BR.x,a*TL.y+b*TR.y+c*BL.y+e*BR.y]};
+const rep=$('ganti').checked,cleared=new Set();let ok=0,tot=0;
+for(let k=pg*PER;k<Math.min((pg+1)*PER,CH.length*NV);k++){
+const q=cellOf(k);tot++;
+const L=new Uint8Array(90000),hist=new Uint32Array(256);
+for(let j=0;j<300;j++)for(let i=0;i<300;i++){const[px,py]=mp(q.x+(i+.5)/300*CS,q.y+(j+.5)/300*CS);const xx=Math.min(w-1,Math.max(0,px|0)),yy=Math.min(h-1,Math.max(0,py|0));const l=Y[yy*w+xx];L[j*300+i]=l;hist[l]++}
+let s2=0,pp=255;for(let t=0;t<256;t++){s2+=hist[t];if(s2>=81000){pp=t;break}}
+const thr=pp*.7,A=new Uint8ClampedArray(90000);let cnt=0,a0=300,b0=-1;
+for(let j=42;j<290;j++)for(let i=10;i<290;i++){const l=L[j*300+i];let a=(thr-l)/(thr*.25);a=a<0?0:a>1?1:a;if(a>0){A[j*300+i]=a*255;if(a>.5){cnt++;if(i<a0)a0=i;if(i>b0)b0=i}}}
+if(cnt>=60){
+const x0=Math.max(0,a0-6),x1=Math.min(299,b0+6),gw=x1-x0+1;
+const gc=document.createElement('canvas');gc.width=gw;gc.height=300;const gx=gc.getContext('2d'),id=gx.createImageData(gw,300);
+for(let j=0;j<300;j++)for(let i=0;i<gw;i++)id.data[(j*gw+i)*4+3]=A[j*300+x0+i];
+gx.putImageData(id,0,0);
+if(rep&&!cleared.has(q.ch)){delete G[q.ch];cleared.add(q.ch)}
+(G[q.ch]=G[q.ch]||[]).push({u:gc.toDataURL('image/png'),w:gw});ok++;}
+if(k%6===0){say('msg3','Membaca... '+(k-pg*PER+1)+' dari '+Math.min(PER,CH.length*NV-pg*PER));await new Promise(r=>setTimeout(r))}
+}
+simpanData();all();
+say('msg3','Lembar '+(pg+1)+': '+ok+' dari '+tot+' kotak terisi dan terbaca. Buka tab 1a untuk melihat hasilnya, atau lanjut foto lembar berikutnya.','ok');
+};
+
+function folio(c,W,H){c.lineWidth=1;for(let k=0;k<=40;k++){const y=112+26.6*k,e=k===0||k===40;c.strokeStyle=e?'#6f757e':'#9aa0a8';c.beginPath();c.moveTo(16,y);c.lineTo(W-16,y);c.stroke();if(e){for(let x=16;x<W-16;x+=35.5){c.beginPath();c.moveTo(x,y);c.lineTo(x,y+(k?4:-4));c.stroke()}}}}
+const GR=(()=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d'),d=x.createImageData(96,96);for(let i=0;i<d.data.length;i+=4)d.data[i+3]=190+Math.random()*65;x.putImageData(d,0,0);return x.createPattern(c,'repeat')})();
+function pen(g){
+const w=g.width,t=document.createElement('canvas');t.width=w;t.height=300;const x=t.getContext('2d');x.drawImage(g,0,0);
+const s=document.createElement('canvas');s.width=Math.max(2,w>>2);s.height=75;s.getContext('2d').drawImage(g,0,0,s.width,75);
+const m=document.createElement('canvas');m.width=w;m.height=300;const y=m.getContext('2d');for(let i=0;i<3;i++)y.drawImage(s,0,0,w,300);
+x.globalCompositeOperation='destination-in';x.drawImage(m,0,0);
+const a=Math.random()*6.28,gr=x.createLinearGradient(w/2-Math.cos(a)*w/2,150-Math.sin(a)*150,w/2+Math.cos(a)*w/2,150+Math.sin(a)*150);
+gr.addColorStop(0,'rgba(0,0,0,'+(.8+Math.random()*.2)+')');gr.addColorStop(1,'rgba(0,0,0,'+(.55+Math.random()*.4)+')');
+x.fillStyle=gr;x.fillRect(0,0,w,300);x.fillStyle=GR;x.fillRect(0,0,w,300);return t}
+function scan(cv){
+const w=cv.width,h=cv.height,o=document.createElement('canvas');o.width=w;o.height=h;const x=o.getContext('2d');
+x.fillStyle='#e8e8ea';x.fillRect(0,0,w,h);
+x.save();x.translate(w/2,h/2);x.rotate((Math.random()-.5)*.012);x.scale(1.02,1.02);x.translate(-w/2,-h/2);x.drawImage(cv,0,0);x.restore();
+let g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'rgba(255,255,255,.08)');g.addColorStop(1,'rgba(0,0,0,.10)');x.fillStyle=g;x.fillRect(0,0,w,h);
+g=x.createRadialGradient(w/2,h/2,Math.min(w,h)*.35,w/2,h/2,Math.max(w,h)*.8);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.16)');x.fillStyle=g;x.fillRect(0,0,w,h);
+const id=x.getImageData(0,0,w,h),d=id.data;for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*14;d[i]+=n;d[i+1]+=n;d[i+2]+=n}
+x.putImageData(id,0,0);return o}
+all();
+</script>
+</body>
+</html>
