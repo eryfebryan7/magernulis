@@ -104,6 +104,7 @@ textarea,select,input[type=number],input[type=color]{border:2px solid var(--tx);
 #hasil img,#tpl img{border-radius:2px}
 .foot{margin-top:3rem;padding-top:1rem;border-top:2px solid var(--tx);font:400 .8rem/1.6 var(--f3);color:var(--mut)}
 .foot strong{color:var(--tx)}
+button.warn{background:#ff9a90;color:#14161f}
 .prog{display:flex;align-items:center;gap:12px;margin:0 0 12px;font:500 .78rem var(--f3);letter-spacing:.04em;text-transform:uppercase}
 .bar{flex:1;height:14px;min-width:80px;border:2px solid var(--tx);border-radius:3px;background:var(--card);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--hl);box-shadow:inset -2px 0 var(--tx);transition:width .5s cubic-bezier(.3,1,.3,1)}
@@ -138,7 +139,7 @@ button.ok{background:#8ee0b0;color:#14161f}
 <div class="row" id="grp"></div>
 <div class="grid" id="grid"></div>
 <p class="msg" id="stat"></p>
-<div class="row"><button id="rpk">Rapikan semua huruf yang sudah tersimpan</button></div>
+<div class="row"><button id="rpk">Rapikan semua huruf yang sudah tersimpan</button><button id="rst">Hapus semua huruf</button></div>
 </div>
 <div class="card">
 <h2>Menulis huruf: <span id="nm"></span></h2>
@@ -150,7 +151,7 @@ button.ok{background:#8ee0b0;color:#14161f}
 <div>
 <div class="row">
 <button class="p" id="simpan">Simpan sebagai variasi</button>
-<button id="hapus">Hapus coretan</button>
+<button id="hapus">Hapus coretan</button><button id="hpc">Hapus semua variasi huruf ini</button>
 </div>
 <div class="row" style="margin-top:8px">
 <button id="prev">Huruf sebelumnya</button>
@@ -169,7 +170,7 @@ button.ok{background:#8ee0b0;color:#14161f}
 <label style="flex-direction:row;align-items:center;gap:8px;margin-bottom:8px">Jenis<select id="mode2"><option value="garis">Garis bawah</option><option value="stabilo">Stabilo</option></select></label>
 <div class="cv" style="max-width:600px;aspect-ratio:600/140"><canvas id="ink2" width="600" height="140" tabindex="0" style="touch-action:none;cursor:crosshair" aria-label="Kotak menggambar garis bawah atau stabilo"></canvas></div>
 <p class="msg" style="margin-top:6px">Garis bawah: tarik satu garis panjang dari kiri ke kanan, boleh agak bergelombang. Stabilo: sapukan satu pulasan tebal dari kiri ke kanan.</p>
-<div class="row"><button class="p" id="sv2">Simpan sebagai variasi</button><button id="hp2">Hapus coretan</button></div>
+<div class="row"><button class="p" id="sv2">Simpan sebagai variasi</button><button id="hp2">Hapus coretan</button><button id="hs2">Hapus semua variasi jenis ini</button></div>
 <p class="msg" id="msg4"></p>
 <strong>Variasi tersimpan</strong>
 <div class="vs" id="vs2"></div>
@@ -193,10 +194,10 @@ button.ok{background:#8ee0b0;color:#14161f}
 <div id="tpl"></div>
 <div class="card nop">
 <h2>Langkah 2: Tulis, lalu foto</h2>
-<p>Isi kotak dengan pulpen atau spidol hitam. Satu huruf per kotak, bagian bawah huruf bertumpu di garis tebal. Lalu foto lembarnya dari atas, cahaya merata, dan pastikan 4 kotak hitam di pojok kelihatan semua. Foto lembar satu per satu.</p>
+<p>Isi kotak dengan pulpen atau spidol hitam. Satu huruf per kotak, bagian bawah huruf bertumpu di garis tebal. Lalu foto lembarnya dari atas, cahaya merata, dan pastikan 4 kotak hitam di pojok kelihatan semua. Kamu boleh memilih banyak foto sekaligus, atau satu PDF berisi semua lembar. Nomor lembar dikenali otomatis.</p>
 <div class="set">
-<label>Foto atau hasil scan<input type="file" id="foto" accept="image/*"></label>
-<label>Ini lembar ke-<select id="hal"></select></label>
+<label>Foto, scan, atau PDF (boleh banyak sekaligus)<input type="file" id="foto" accept="image/*,application/pdf,.pdf" multiple></label>
+<label>Nomor lembar (cadangan, dipakai kalau tidak terbaca otomatis)<select id="hal"></select></label>
 </div>
 <label style="flex-direction:row;align-items:center;gap:8px;margin-bottom:12px"><input type="checkbox" id="ganti" checked> Ganti variasi lama untuk huruf di lembar ini</label>
 <button class="p" id="baca">Baca tulisanku</button>
@@ -339,6 +340,7 @@ for(let p=0;p<NP;p++){
 const cv=document.createElement('canvas');cv.width=PW;cv.height=PH;const c=cv.getContext('2d');
 c.fillStyle='#fff';c.fillRect(0,0,PW,PH);
 c.fillStyle='#000';[[60,60],[PW-60,60],[60,PH-60],[PW-60,PH-60]].forEach(([x,y])=>c.fillRect(x-28,y-28,56,56));
+for(let i=0;i<3;i++){const bx=900+i*30;if(((p+1)>>i)&1)c.fillRect(bx,44,22,22);else{c.strokeStyle='#999';c.lineWidth=2;c.strokeRect(bx+1,45,20,20)}}
 c.fillStyle='#444';c.font='24px sans-serif';
 c.fillText('Tulisanku, lembar '+(p+1)+' dari '+NP+'. Tulis SATU huruf saja per kotak, bertumpu di garis.',110,95);c.font='20px sans-serif';c.fillText('Huruf g, j, p, q, y boleh turun melewati garis. Jangan menulis huruf yang sama berulang dalam satu kotak.',110,125);c.font='24px sans-serif';
 c.fillText('Jangan dipotong. Foto seluruh lembar, 4 kotak hitam di pojok harus ikut terlihat.',110,PH-48);
@@ -351,52 +353,7 @@ c.fillStyle='#b9c1d8';c.font='20px sans-serif';c.fillText(q.ch,x+8,y+24);c.fillT
 const im=document.createElement('img');im.src=cv.toDataURL('image/png');im.alt='Lembar tulis '+(p+1);box.appendChild(im);TPLC.push(cv);
 }unduhPDF();};
 
-$('baca').onclick=async()=>{
-const f=$('foto').files[0];if(!f){say('msg3','Pilih foto atau hasil scan dulu.','er');return}
-const pg=+$('hal').value-1;say('msg3','Membaca foto...');
-const im=new Image(),url=URL.createObjectURL(f);im.src=url;
-try{await im.decode()}catch(e){say('msg3','Foto tidak bisa dibuka.','er');return}
-const r=Math.min(1,3000/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*r),h=Math.round(im.naturalHeight*r);
-const fc=document.createElement('canvas');fc.width=w;fc.height=h;const fx=fc.getContext('2d',{willReadFrequently:true});fx.drawImage(im,0,0,w,h);URL.revokeObjectURL(url);
-const d=fx.getImageData(0,0,w,h).data,Y=new Uint8Array(w*h);
-for(let i=0;i<w*h;i++)Y[i]=(d[i*4]*77+d[i*4+1]*150+d[i*4+2]*29)>>8;
-const hs=new Uint32Array(256);let n=0;for(let i=0;i<w*h;i+=7){hs[Y[i]]++;n++}
-let ac=0,pap=255;for(let t=0;t<256;t++){ac+=hs[t];if(ac>=n*.9){pap=t;break}}
-const ds=Math.max(1,Math.round(Math.max(w,h)/1000)),dw=Math.floor(w/ds),dh=Math.floor(h/ds),B=new Uint8Array(dw*dh);
-for(let y=0;y<dh;y++)for(let x=0;x<dw;x++)B[y*dw+x]=Y[y*ds*w+x*ds]<pap*.4?1:0;
-const lab=new Int32Array(dw*dh),st=new Int32Array(dw*dh),cands=[];let nl=0;
-for(let s=0;s<dw*dh;s++){if(!B[s]||lab[s])continue;nl++;let sp=0;st[sp++]=s;lab[s]=nl;let a=0,mnx=dw,mxx=0,mny=dh,mxy=0,sx=0,sy=0;
-while(sp){const q=st[--sp],x=q%dw,y=(q-x)/dw;a++;sx+=x;sy+=y;if(x<mnx)mnx=x;if(x>mxx)mxx=x;if(y<mny)mny=y;if(y>mxy)mxy=y;
-if(x>0&&B[q-1]&&!lab[q-1]){lab[q-1]=nl;st[sp++]=q-1}
-if(x<dw-1&&B[q+1]&&!lab[q+1]){lab[q+1]=nl;st[sp++]=q+1}
-if(y>0&&B[q-dw]&&!lab[q-dw]){lab[q-dw]=nl;st[sp++]=q-dw}
-if(y<dh-1&&B[q+dw]&&!lab[q+dw]){lab[q+dw]=nl;st[sp++]=q+dw}}
-const bw=mxx-mnx+1,bh=mxy-mny+1;
-if(bw>=10&&bw<=dw*.2&&bh>=10&&bh<=dh*.2&&bw/bh>.6&&bw/bh<1.6&&a/(bw*bh)>.8)cands.push({x:sx/a*ds,y:sy/a*ds});}
-const pick=(cx,cy)=>{let b=null,bd=1e18;for(const c of cands){const q=(c.x-cx)**2+(c.y-cy)**2;if(q<bd){bd=q;b=c}}return b};
-const TL=pick(0,0),TR=pick(w,0),BL=pick(0,h),BR=pick(w,h);
-if(!TL||!TR||!BL||!BR||new Set([TL,TR,BL,BR]).size<4){say('msg3','Empat kotak hitam di pojok kertas tidak terdeteksi. Foto seluruh kertas dari atas (posisi berdiri/portrait), jangan terpotong, dan usahakan cahaya merata.','er');return}
-const mp=(tx,ty)=>{const u=(tx-60)/(PW-120),v=(ty-60)/(PH-120),a=(1-u)*(1-v),b=u*(1-v),c=(1-u)*v,e=u*v;return[a*TL.x+b*TR.x+c*BL.x+e*BR.x,a*TL.y+b*TR.y+c*BL.y+e*BR.y]};
-const rep=$('ganti').checked,cleared=new Set();let ok=0,tot=0;
-for(let k=pg*PER;k<Math.min((pg+1)*PER,CH.length*NV);k++){
-const q=cellOf(k);tot++;
-const L=new Uint8Array(90000),hist=new Uint32Array(256);
-for(let j=0;j<300;j++)for(let i=0;i<300;i++){const[px,py]=mp(q.x+(i+.5)/300*CS,q.y+(j+.5)/300*CS);const xx=Math.min(w-1,Math.max(0,px|0)),yy=Math.min(h-1,Math.max(0,py|0));const l=Y[yy*w+xx];L[j*300+i]=l;hist[l]++}
-let s2=0,pp=255;for(let t=0;t<256;t++){s2+=hist[t];if(s2>=81000){pp=t;break}}
-const thr=pp*.7,A=new Uint8ClampedArray(90000);let cnt=0,a0=300,b0=-1;
-for(let j=42;j<290;j++)for(let i=10;i<290;i++){const l=L[j*300+i];let a=(thr-l)/(thr*.25);a=a<0?0:a>1?1:a;if(a>0){A[j*300+i]=a*255;if(a>.5){cnt++;if(i<a0)a0=i;if(i>b0)b0=i}}}
-if(cnt>=60){
-const x0=Math.max(0,a0-6),x1=Math.min(299,b0+6),gw=x1-x0+1;
-const gc=document.createElement('canvas');gc.width=gw;gc.height=300;const gx=gc.getContext('2d'),id=gx.createImageData(gw,300);
-for(let j=0;j<300;j++)for(let i=0;i<gw;i++)id.data[(j*gw+i)*4+3]=A[j*300+x0+i];
-gx.putImageData(id,0,0);
-if(rep&&!cleared.has(q.ch)){delete G[q.ch];cleared.add(q.ch)}
-(G[q.ch]=G[q.ch]||[]).push(normG(gc,q.ch));ok++;}
-if(k%6===0){say('msg3','Membaca... '+(k-pg*PER+1)+' dari '+Math.min(PER,CH.length*NV-pg*PER));await new Promise(r=>setTimeout(r))}
-}
-simpanData();all();
-say('msg3','Lembar '+(pg+1)+': '+ok+' dari '+tot+' kotak terisi dan terbaca. Buka tab 1a untuk melihat hasilnya, atau lanjut foto lembar berikutnya.','ok');
-};
+
 
 function folio(c,W,H){c.lineWidth=1;for(let k=0;k<=40;k++){const y=112+26.6*k,e=k===0||k===40;c.strokeStyle=e?'#6f757e':'#9aa0a8';c.beginPath();c.moveTo(16,y);c.lineTo(W-16,y);c.stroke();if(e){for(let x=16;x<W-16;x+=35.5){c.beginPath();c.moveTo(x,y);c.lineTo(x,y+(k?4:-4));c.stroke()}}}}
 const GR=(()=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d'),d=x.createImageData(96,96);for(let i=0;i<d.data.length;i+=4)d.data[i+3]=190+Math.random()*65;x.putImageData(d,0,0);return x.createPattern(c,'repeat')})();
@@ -547,6 +504,87 @@ simpanData();all();say('stat',n+' variasi huruf dirapikan.','ok')};
 let popNext=false;
 function flash(b,t){const o=b.dataset.o||b.textContent;b.dataset.o=o;b.textContent=t;b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1300)}
 const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rev');io.unobserve(e.target)}}),{threshold:.12}):null;
+function konfirm(b,fn){if(b.dataset.c){clearTimeout(b._c);b.textContent=b.dataset.c;delete b.dataset.c;b.classList.remove('warn');fn();return}
+b.dataset.c=b.textContent;b.textContent='Yakin? Tekan sekali lagi';b.classList.add('warn');
+b._c=setTimeout(()=>{b.textContent=b.dataset.c;delete b.dataset.c;b.classList.remove('warn')},3500)}
+$('rst').onclick=()=>konfirm($('rst'),()=>{G={};simpanData();all();say('stat','Semua huruf sudah dihapus. Silakan tulis ulang.','ok')});
+$('hpc').onclick=()=>konfirm($('hpc'),()=>{delete G[cur];simpanData();all();say('msg','Semua variasi huruf ini sudah dihapus.','ok')});
+$('hs2').onclick=()=>konfirm($('hs2'),()=>{S[$('mode2').value]=[];saveS();list2();say('msg4','Semua variasi jenis ini sudah dihapus.','ok')});
+
+let PJ=null;
+async function muatPdf(){if(PJ)return PJ;
+const base='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+await new Promise((res,rej)=>{const s=document.createElement('script');s.src=base+'pdf.min.js';s.onload=res;s.onerror=()=>rej(new Error('Pembaca PDF gagal dimuat. Pastikan internet aktif.'));document.head.appendChild(s)});
+try{const t=await(await fetch(base+'pdf.worker.min.js')).text();pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([t],{type:'text/javascript'}))}catch(e){pdfjsLib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js'}
+PJ=pdfjsLib;return PJ}
+
+async function bacaKanvas(fc,fb,rep,cleared){
+const w=fc.width,h=fc.height,fx=fc.getContext('2d',{willReadFrequently:true});
+const d=fx.getImageData(0,0,w,h).data,Y=new Uint8Array(w*h);
+for(let i=0;i<w*h;i++)Y[i]=(d[i*4]*77+d[i*4+1]*150+d[i*4+2]*29)>>8;
+const hs=new Uint32Array(256);let n=0;for(let i=0;i<w*h;i+=7){hs[Y[i]]++;n++}
+let ac=0,pap=255;for(let t=0;t<256;t++){ac+=hs[t];if(ac>=n*.9){pap=t;break}}
+const ds=Math.max(1,Math.round(Math.max(w,h)/1000)),dw=Math.floor(w/ds),dh=Math.floor(h/ds),B=new Uint8Array(dw*dh);
+for(let y=0;y<dh;y++)for(let x=0;x<dw;x++)B[y*dw+x]=Y[y*ds*w+x*ds]<pap*.4?1:0;
+const lab=new Int32Array(dw*dh),st=new Int32Array(dw*dh),cands=[];let nl=0;
+for(let s=0;s<dw*dh;s++){if(!B[s]||lab[s])continue;nl++;let sp=0;st[sp++]=s;lab[s]=nl;let a=0,mnx=dw,mxx=0,mny=dh,mxy=0,sx=0,sy=0;
+while(sp){const q=st[--sp],x=q%dw,y=(q-x)/dw;a++;sx+=x;sy+=y;if(x<mnx)mnx=x;if(x>mxx)mxx=x;if(y<mny)mny=y;if(y>mxy)mxy=y;
+if(x>0&&B[q-1]&&!lab[q-1]){lab[q-1]=nl;st[sp++]=q-1}
+if(x<dw-1&&B[q+1]&&!lab[q+1]){lab[q+1]=nl;st[sp++]=q+1}
+if(y>0&&B[q-dw]&&!lab[q-dw]){lab[q-dw]=nl;st[sp++]=q-dw}
+if(y<dh-1&&B[q+dw]&&!lab[q+dw]){lab[q+dw]=nl;st[sp++]=q+dw}}
+const bw=mxx-mnx+1,bh=mxy-mny+1;
+if(bw>=dw*.025&&bw<=dw*.2&&bh>=dw*.025&&bh<=dh*.2&&bw/bh>.6&&bw/bh<1.6&&a/(bw*bh)>.8)cands.push({x:sx/a*ds,y:sy/a*ds});}
+const pick=(cx,cy)=>{let b=null,bd=1e18;for(const c of cands){const q=(c.x-cx)**2+(c.y-cy)**2;if(q<bd){bd=q;b=c}}return b};
+const TL=pick(0,0),TR=pick(w,0),BL=pick(0,h),BR=pick(w,h);
+if(!TL||!TR||!BL||!BR||new Set([TL,TR,BL,BR]).size<4)return{err:'empat kotak hitam di pojok kertas tidak terdeteksi (foto seluruh kertas, posisi berdiri, jangan terpotong)'};
+const mp=(tx,ty)=>{const u=(tx-60)/(PW-120),v=(ty-60)/(PH-120),a=(1-u)*(1-v),b=u*(1-v),c=(1-u)*v,e=u*v;return[a*TL.x+b*TR.x+c*BL.x+e*BR.x,a*TL.y+b*TR.y+c*BL.y+e*BR.y]};
+let id=0;
+for(let i=0;i<3;i++){let s=0,c=0;for(let oy=-6;oy<=6;oy+=3)for(let ox=-6;ox<=6;ox+=3){const[px,py]=mp(911+i*30+ox,55+oy);const xx=Math.min(w-1,Math.max(0,Math.round(px))),yy=Math.min(h-1,Math.max(0,Math.round(py)));s+=Y[yy*w+xx];c++}if(s/c<pap*.5)id|=1<<i}
+const auto=id>=1&&id<=NP,pg=auto?id-1:fb;
+if(pg<0||pg>=NP)return{err:'nomor lembar tidak dikenali, pilih nomor lembar cadangan'};
+let ok=0,tot=0;
+for(let k=pg*PER;k<Math.min((pg+1)*PER,CH.length*NV);k++){
+const q=cellOf(k);tot++;
+const L=new Uint8Array(90000),hist=new Uint32Array(256);
+for(let j=0;j<300;j++)for(let i=0;i<300;i++){const[px,py]=mp(q.x+(i+.5)/300*CS,q.y+(j+.5)/300*CS);const xx=Math.min(w-1,Math.max(0,px|0)),yy=Math.min(h-1,Math.max(0,py|0));const l=Y[yy*w+xx];L[j*300+i]=l;hist[l]++}
+let s2=0,pp=255;for(let t=0;t<256;t++){s2+=hist[t];if(s2>=81000){pp=t;break}}
+const thr=pp*.7,A=new Uint8ClampedArray(90000);let cnt=0,a0=300,b0=-1;
+for(let j=42;j<290;j++)for(let i=10;i<290;i++){const l=L[j*300+i];let a=(thr-l)/(thr*.25);a=a<0?0:a>1?1:a;if(a>0){A[j*300+i]=a*255;if(a>.5){cnt++;if(i<a0)a0=i;if(i>b0)b0=i}}}
+if(cnt>=60){
+const x0=Math.max(0,a0-6),x1=Math.min(299,b0+6),gw=x1-x0+1;
+const gc=document.createElement('canvas');gc.width=gw;gc.height=300;const gx=gc.getContext('2d'),im=gx.createImageData(gw,300);
+for(let j=0;j<300;j++)for(let i=0;i<gw;i++)im.data[(j*gw+i)*4+3]=A[j*300+x0+i];
+gx.putImageData(im,0,0);
+if(rep&&!cleared.has(q.ch)){delete G[q.ch];cleared.add(q.ch)}
+(G[q.ch]=G[q.ch]||[]).push(normG(gc,q.ch));ok++}
+if(k%6===0)await new Promise(r=>setTimeout(r));
+}
+return{pg,ok,tot,auto}}
+
+$('baca').onclick=async()=>{
+const fl=[...$('foto').files];if(!fl.length){say('msg3','Pilih foto, scan, atau PDF dulu.','er');return}
+const rep=$('ganti').checked,cleared=new Set(),notes=[];let fb=+$('hal').value-1,n=0,good=0;
+try{
+for(const f of fl){
+const cvs=[];
+if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){
+say('msg3','Membuka PDF...');const pj=await muatPdf();const doc=await pj.getDocument({data:await f.arrayBuffer()}).promise;
+for(let i=1;i<=doc.numPages;i++){const pgz=await doc.getPage(i),v0=pgz.getViewport({scale:1}),sc=2800/Math.max(v0.width,v0.height),vp=pgz.getViewport({scale:sc});
+const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);await pgz.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;cvs.push(c)}
+}else{
+const im=new Image(),url=URL.createObjectURL(f);im.src=url;await im.decode();
+const r=Math.min(1,3000/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*r);c.height=Math.round(im.naturalHeight*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);cvs.push(c)}
+for(const c of cvs){n++;say('msg3','Membaca halaman '+n+'...');
+const r=await bacaKanvas(c,fb,rep,cleared);
+if(r.err){notes.push('Halaman '+n+': '+r.err);fb++;continue}
+good++;notes.push('Lembar '+(r.pg+1)+': '+r.ok+' dari '+r.tot+' kotak terbaca'+(r.auto?'':' (memakai nomor lembar cadangan)'));fb=r.pg+1}
+}
+}catch(e){say('msg3','Ada masalah saat membaca berkas: '+(e&&e.message||e),'er');if(good){simpanData();all()}return}
+simpanData();all();
+say('msg3',notes.join('. ')+'.'+(good?' Buka tab 1a untuk melihat hasilnya.':''),good?'ok':'er');
+};
+
 all();
 </script>
 </body>
