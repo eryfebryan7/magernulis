@@ -2,10 +2,11 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Tulisan Tanganku</title>
-<meta name="claude:search" content="Alat untuk mengubah teks ketikan menjadi gambar halaman kertas yang terlihat ditulis tangan. Pengguna menggambar tiap huruf, angka, dan tanda baca dengan jari atau mouse, bisa menyimpan beberapa variasi per huruf, lalu mengetik teks dan mendapat halaman bergaris dengan huruf acak yang sedikit berbeda tiap kali. Mirip handwriting generator atau font tulisan tangan sendiri.">
+<title>Malas Nulis</title>
+<meta name="claude:search" content="Malas Nulis: alat untuk mengubah teks ketikan menjadi gambar halaman kertas yang terlihat ditulis tangan. Pengguna menggambar tiap huruf, angka, dan tanda baca dengan jari atau mouse, bisa menyimpan beberapa variasi per huruf, lalu mengetik teks dan mendapat halaman bergaris dengan huruf acak yang sedikit berbeda tiap kali. Mirip handwriting generator atau font tulisan tangan sendiri.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffe14a'/%3E%3Cpath d='M6 25V7l10 12L26 7v18' fill='none' stroke='%2314161f' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;600&family=Syne:wght@700;800&display=swap">
 <style>
 :root{--bg:#eef2f8;--card:#fff;--tx:#18213b;--mut:#5d6785;--ln:#cfd8ea;--ac:#2745d6;--acx:#fff;--ok:#1b7a4b;--er:#b3261e;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -55,12 +56,75 @@ details summary{cursor:pointer;color:var(--mut)}
 a.dl{display:inline-block;margin:0 0 6px 10px;color:var(--ac);font-weight:600}
 #tpl img{display:block;width:100%;height:auto;border:1px solid var(--ln);border-radius:6px;margin:6px 0 16px;background:#fff}
 @media print{h1,p.lead,.tabs,.nop{display:none!important}body{background:#fff}main{padding:0;max-width:none}#tpl img{border:0;margin:0;border-radius:0;page-break-after:always}}
+:root{--bg:#eceef0;--card:#fbfbf9;--tx:#14161f;--mut:#555b6b;--ln:#c4c9d2;--ac:#1c34b4;--acx:#fff;--ok:#17794b;--er:#c4291f;--hl:#ffe14a;--red:#d4443a;--f1:Syne,"Arial Black",system-ui,sans-serif;--f2:"Instrument Sans",system-ui,sans-serif;--f3:"DM Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--card:#1b1f2b;--tx:#eceef6;--mut:#a2a8bd;--ln:#353b50;--ac:#9fb1ff;--acx:#0d1230;--ok:#6ad39b;--er:#ff8a80;--hl:#f2d33a;--red:#ff7a6e}}
+:root[data-theme="dark"]{--bg:#12141c;--card:#1b1f2b;--tx:#eceef6;--mut:#a2a8bd;--ln:#353b50;--ac:#9fb1ff;--acx:#0d1230;--ok:#6ad39b;--er:#ff8a80;--hl:#f2d33a;--red:#ff7a6e}
+body{font:400 1rem/1.55 var(--f2);background-color:var(--bg);background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(20,22,31,.07) 31px 32px);-webkit-font-smoothing:antialiased}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(255,255,255,.05) 31px 32px)}}
+body::before{content:"";position:fixed;top:0;bottom:0;left:max(10px,calc(50% - 470px));width:2px;background:var(--red);opacity:.45;pointer-events:none}
+::selection{background:var(--hl);color:#14161f}
+main{max-width:880px;padding:28px 16px 70px 28px}
+.hero{padding:clamp(.5rem,3vw,2rem) 0 1.4rem}
+.over{font:500 .75rem var(--f3);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0}
+h1{font:800 clamp(3.4rem,15vw,8rem)/.9 var(--f1);letter-spacing:-.045em;margin:.15em 0 .25em;isolation:isolate}
+h1 .w1{position:relative;display:inline-block}
+.ul{position:absolute;left:0;bottom:-.1em;width:100%;height:.2em;overflow:visible}
+.ul path{fill:none;stroke:var(--ac);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s 1s cubic-bezier(.6,0,.2,1) forwards}
+h1 .w2{position:relative;display:inline-block;color:#14161f;padding:0 .08em}
+h1 .w2::before{content:"";position:absolute;inset:.16em -.04em 0 -.06em;background:var(--hl);z-index:-1;transform:rotate(-1.2deg) scaleX(0);transform-origin:0 50%;border-radius:3px 16px 5px 20px/8px 12px 6px 14px;animation:swipe .7s .25s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes swipe{to{transform:rotate(-1.2deg) scaleX(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){h1 .w2::before{animation:none;transform:rotate(-1.2deg)}.ul path{animation:none;stroke-dashoffset:0}}
+p.lead{font-size:clamp(1.05rem,.95rem + .5vw,1.3rem);max-width:46ch;color:var(--tx);margin:0}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin:1.6rem 0 0;padding:0;border-top:2px solid var(--tx)}
+.steps li{padding:.7rem .8rem .2rem 0;font:600 .92rem var(--f2);display:flex;flex-direction:column;gap:.1rem}
+.steps b{font:800 clamp(1.8rem,6vw,2.8rem)/1 var(--f1);color:transparent;-webkit-text-stroke:1.5px var(--tx)}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.steps li{flex-direction:row;align-items:baseline;gap:.7rem}}
+.tabs{gap:0;margin:1.2rem 0 0;flex-wrap:wrap;border-bottom:2px solid var(--tx)}
+.tabs button{flex:1 1 auto;border:2px solid var(--tx);border-bottom:0;border-radius:8px 8px 0 0;margin:0 -2px 0 0;background:transparent;font:500 .78rem var(--f3);letter-spacing:.04em;text-transform:uppercase;padding:.8rem .6rem;box-shadow:none}
+.tabs button.on{background:var(--hl);color:#14161f}
+.card{background:var(--card);border:2px solid var(--tx);border-radius:3px;margin-top:16px}
+h2{font:700 1.25rem/1.2 var(--f1);letter-spacing:-.01em}
+button{background:var(--card);border:2px solid var(--tx);border-radius:3px;font:600 .92rem var(--f2);padding:.6rem 1rem;transition:transform .12s,box-shadow .12s}
+@media (hover:hover){button:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--tx);border-color:var(--tx)}}
+button:active{transform:none;box-shadow:none}
+button.p{background:var(--hl);color:#14161f;box-shadow:3px 3px 0 var(--tx)}
+button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.grid button{border-radius:3px}
+.grid button.sel{box-shadow:none;background:var(--hl);color:#14161f}
+.grid button.sel i{color:#14161f}
+.grid button i{font:500 11px var(--f3)}
+.tabs button:hover,.grid button:hover,.vs button:hover{transform:none;box-shadow:none}
+.tabs button:hover{background:var(--card)}
+.tabs button.on:hover{background:var(--hl)}
+.vs button{box-shadow:none}
+.cv{border:2px solid var(--tx);border-radius:3px}
+textarea,select,input[type=number],input[type=color]{border:2px solid var(--tx);border-radius:3px;background:var(--card)}
+.set label{font:500 .72rem var(--f3);letter-spacing:.06em;text-transform:uppercase}
+#hasil img,#tpl img{border-radius:2px}
+.foot{margin-top:3rem;padding-top:1rem;border-top:2px solid var(--tx);font:400 .8rem/1.6 var(--f3);color:var(--mut)}
+.foot strong{color:var(--tx)}
+.prog{display:flex;align-items:center;gap:12px;margin:0 0 12px;font:500 .78rem var(--f3);letter-spacing:.04em;text-transform:uppercase}
+.bar{flex:1;height:14px;min-width:80px;border:2px solid var(--tx);border-radius:3px;background:var(--card);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--hl);box-shadow:inset -2px 0 var(--tx);transition:width .5s cubic-bezier(.3,1,.3,1)}
+button.ok{background:#8ee0b0;color:#14161f}
+.vs div.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes tulis{to{clip-path:inset(0 0 0 0)}}
+#hasil img.pre{clip-path:inset(0 0 100% 0)}
+#hasil img.rev{animation:tulis 1.6s cubic-bezier(.4,0,.2,1) forwards}
+@media (prefers-reduced-motion:reduce){#hasil img.pre{clip-path:none}#hasil img.rev{animation:none}.vs div.pop{animation:none}.bar i{transition:none}}
+@media print{.hero,.foot{display:none!important}body{background:#fff}body::before{display:none}}
 </style>
 </head>
 <body>
 <main>
-<h1>Tulisan Tanganku</h1>
-<p class="lead">Tulis tiap huruf dengan tanganmu sendiri, simpan beberapa versi per huruf, lalu ketik teks apa saja. Hasilnya halaman yang terlihat ditulis tangan, dan tiap huruf dipilih acak dari versi yang kamu buat.</p>
+<header class="hero">
+<p class="over">Generator tulisan tangan pribadi</p>
+<h1><span class="w1">Malas<svg class="ul" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 40 4, 70 18, 110 10 S 190 5, 230 12 S 280 14, 297 8" pathLength="1"/></svg></span> <span class="w2">Nulis</span></h1>
+<p class="lead">Tulis hurufmu sekali saja. Setelah itu ketik apa pun, dan web ini yang menulisnya di kertas folio, huruf demi huruf, pakai tulisanmu sendiri.</p>
+<ol class="steps"><li><b>01</b>Tulis hurufmu</li><li><b>02</b>Ketik teksnya</li><li><b>03</b>Unduh halamannya</li></ol>
+</header>
 
 <div class="tabs">
 <button id="t1" class="on">1a. Tulis di layar</button>
@@ -70,9 +134,11 @@ a.dl{display:inline-block;margin:0 0 6px 10px;color:var(--ac);font-weight:600}
 
 <section id="p1">
 <div class="card">
+<div class="prog"><div class="bar" role="presentation"><i id="bari"></i></div><span id="progt" aria-live="polite"></span></div>
 <div class="row" id="grp"></div>
 <div class="grid" id="grid"></div>
 <p class="msg" id="stat"></p>
+<div class="row"><button id="rpk">Rapikan semua huruf yang sudah tersimpan</button></div>
 </div>
 <div class="card">
 <h2>Menulis huruf: <span id="nm"></span></h2>
@@ -96,6 +162,17 @@ a.dl{display:inline-block;margin:0 0 6px 10px;color:var(--ac);font-weight:600}
 <p style="color:var(--mut);font-size:14px;margin:10px 0 0">Saran: buat 3 sampai 5 variasi tiap huruf. Makin banyak, makin natural.</p>
 </div>
 </div>
+</div>
+<div class="card">
+<h2>Garis bawah dan stabilo gayamu (opsional)</h2>
+<p style="color:var(--mut);margin:0 0 10px">Kalau diisi, garis bawah dan stabilo di hasil tulisan memakai bentuk buatanmu sendiri, bukan buatan komputer. Makin banyak contoh, makin bervariasi.</p>
+<label style="flex-direction:row;align-items:center;gap:8px;margin-bottom:8px">Jenis<select id="mode2"><option value="garis">Garis bawah</option><option value="stabilo">Stabilo</option></select></label>
+<div class="cv" style="max-width:600px;aspect-ratio:600/140"><canvas id="ink2" width="600" height="140" tabindex="0" style="touch-action:none;cursor:crosshair" aria-label="Kotak menggambar garis bawah atau stabilo"></canvas></div>
+<p class="msg" style="margin-top:6px">Garis bawah: tarik satu garis panjang dari kiri ke kanan, boleh agak bergelombang. Stabilo: sapukan satu pulasan tebal dari kiri ke kanan.</p>
+<div class="row"><button class="p" id="sv2">Simpan sebagai variasi</button><button id="hp2">Hapus coretan</button></div>
+<p class="msg" id="msg4"></p>
+<strong>Variasi tersimpan</strong>
+<div class="vs" id="vs2"></div>
 </div>
 <details class="card">
 <summary>Cadangan data (supaya tulisanmu tidak hilang)</summary>
@@ -131,11 +208,15 @@ a.dl{display:inline-block;margin:0 0 6px 10px;color:var(--ac);font-weight:600}
 <div class="card">
 <label>Teks yang ingin ditulis
 <textarea id="teks" placeholder="Ketik atau tempel teksmu di sini...">Halo, ini contoh tulisan tanganku. Setiap huruf dipilih dari variasi yang sudah aku tulis sendiri.</textarea></label>
+<div class="row" style="margin:8px 0 0"><button id="ctr">Rata tengah</button><button id="rgt">Rata kanan</button><button id="gbw">Garis bawah</button><button id="stb">Stabilo</button></div>
+<p class="msg">Sorot (blok) teks yang mau diatur, lalu tekan tombolnya. Bagian itu diberi tanda seperti [tengah] dan [/tengah]. Tanda itu tidak ikut tertulis di kertas. Untuk membatalkan, hapus tandanya.</p>
 <div class="set">
 <label>Ukuran tulisan<select id="ukuran"><option value="11">Kecil</option><option value="13" selected>Sedang</option><option value="16">Besar</option></select></label>
-<label>Jarak antar baris<select id="jarak"><option value="28">Rapat</option><option value="32" selected>Normal</option><option value="38">Lebar</option></select></label>
+<label>Jarak antar baris<select id="jarak"><option value="24">Rapat</option><option value="32" selected>Normal</option><option value="38">Lebar</option></select></label>
+<label>Kerapatan huruf<select id="rapat"><option value="0">Sangat rapat</option><option value="1" selected>Rapat</option><option value="2">Normal</option><option value="3">Renggang</option></select></label>
 <label>Jenis kertas<select id="kertas"><option value="folio" selected>Folio bergaris (seperti fotokopi)</option><option value="garis">Bergaris</option><option value="kotak">Kotak-kotak</option><option value="polos">Polos</option></select></label>
 <label>Warna tinta<input type="color" id="warna" value="#1f3a9e"></label>
+<label>Warna stabilo<select id="wstab"><option value="255,226,40">Kuning</option><option value="140,235,110">Hijau</option><option value="255,150,200">Pink</option></select></label>
 <label>Tingkat variasi<input type="range" id="variasi" min="0" max="100" value="60"></label>
 <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="efek" checked> Efek tinta pulpen dan hasil scan</label>
 </div>
@@ -144,6 +225,7 @@ a.dl{display:inline-block;margin:0 0 6px 10px;color:var(--ac);font-weight:600}
 </div>
 <div id="hasil"></div>
 </section>
+<footer class="foot"><strong>Malas Nulis</strong> dibuat buat kamu yang tugasnya numpuk dan tangannya sudah pegal. Hurufmu tersimpan di browser ini saja, tidak dikirim ke mana pun.</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -172,11 +254,12 @@ Object.keys(GROUPS).forEach(k=>{const b=document.createElement('button');b.textC
 $('grid').innerHTML='';
 [...GROUPS[grp]].forEach(ch=>{const n=(G[ch]||[]).length;const b=document.createElement('button');b.textContent=ch;b.className=(ch===cur?'sel ':'')+(n?'':'kosong');b.setAttribute('aria-label','Huruf '+ch+', '+n+' variasi');b.innerHTML=ch.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'<i>'+(n||'')+'</i>';b.onclick=()=>{cur=ch;all()};$('grid').appendChild(b)});
 let tot=0,bs=0;Object.values(G).forEach(a=>{if(a.length){bs++;tot+=a.length}});
+$('bari').style.width=Math.round(bs/CH.length*100)+'%';$('progt').textContent=bs+' dari '+CH.length+' karakter sudah ditulis'+(bs===CH.length?'. Lengkap!':'');
 say('stat',bs+' karakter sudah ditulis, '+tot+' variasi tersimpan.');
 }
 function variants(){
 $('nm').textContent='"'+cur+'"';$('vs').innerHTML='';
-(G[cur]||[]).forEach((v,i)=>{const d=document.createElement('div');const im=document.createElement('img');im.src=v.u;im.alt='Variasi '+(i+1);const x=document.createElement('button');x.textContent='×';x.setAttribute('aria-label','Hapus variasi '+(i+1));x.onclick=()=>{G[cur].splice(i,1);if(!G[cur].length)delete G[cur];simpanData();all()};d.append(im,x);$('vs').appendChild(d)});
+(G[cur]||[]).forEach((v,i)=>{const d=document.createElement('div');const im=document.createElement('img');im.src=v.u;im.alt='Variasi '+(i+1);const x=document.createElement('button');x.textContent='×';x.setAttribute('aria-label','Hapus variasi '+(i+1));x.onclick=()=>{G[cur].splice(i,1);if(!G[cur].length)delete G[cur];simpanData();all()};if(popNext&&i===G[cur].length-1){d.classList.add('pop');popNext=false}d.append(im,x);$('vs').appendChild(d)});
 }
 function all(){grid();variants()}
 function step(d){const s=GROUPS[grp];let i=s.indexOf(cur)+d;if(i>=s.length){const k=Object.keys(GROUPS);grp=k[(k.indexOf(grp)+1)%k.length];cur=GROUPS[grp][0]}else if(i<0){const k=Object.keys(GROUPS);grp=k[(k.indexOf(grp)+k.length-1)%k.length];cur=GROUPS[grp].slice(-1)}else cur=s[i];ic.clearRect(0,0,300,300);say('msg','');all()}
@@ -188,13 +271,13 @@ for(let y=0;y<300;y++)for(let x=0;x<300;x++)if(d[(y*300+x)*4+3]>20){if(x<a)a=x;i
 if(b<0){say('msg','Kotaknya masih kosong. Tulis hurufnya dulu.','er');return}
 const x0=Math.max(0,a-6),x1=Math.min(299,b+6),w=x1-x0+1;
 const c=document.createElement('canvas');c.width=w;c.height=300;c.getContext('2d').drawImage(ink,x0,0,w,300,0,0,w,300);
-(G[cur]=G[cur]||[]).push({u:c.toDataURL('image/png'),w});
-if(simpanData())say('msg','Tersimpan. Tulis lagi untuk variasi berikutnya, atau pilih huruf lain.','ok');
+(G[cur]=G[cur]||[]).push(normG(c,cur));
+if(simpanData()){say('msg','Tersimpan. Tulis lagi untuk variasi berikutnya, atau pilih huruf lain.','ok');flash($('simpan'),'Tersimpan ✓');popNext=true}
 ic.clearRect(0,0,300,300);all();
 };
 
-$('bkA').onclick=()=>{$('bk').value=JSON.stringify(G)};
-$('bkB').onclick=()=>{try{const o=JSON.parse($('bk').value);if(!o||typeof o!=='object')throw 0;G=o;simpanData();all();say('stat','Cadangan dipulihkan.','ok')}catch(e){say('stat','Teks cadangan tidak valid.','er')}};
+$('bkA').onclick=()=>{$('bk').value=JSON.stringify({G,S})};
+$('bkB').onclick=()=>{try{const o=JSON.parse($('bk').value);if(!o||typeof o!=='object')throw 0;if(o.G){G=o.G;S=o.S&&o.S.garis&&o.S.stabilo?o.S:{garis:[],stabilo:[]};saveS()}else G=o;simpanData();all();list2();say('stat','Cadangan dipulihkan.','ok')}catch(e){say('stat','Teks cadangan tidak valid.','er')}};
 
 const tc={};
 async function getG(v,color){const k=color+v.u;if(tc[k])return tc[k];const im=new Image();im.src=v.u;await im.decode();const c=document.createElement('canvas');c.width=v.w;c.height=300;const x=c.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=color;x.fillRect(0,0,v.w,300);return tc[k]=c}
@@ -203,25 +286,25 @@ $('buat').onclick=async()=>{
 const text=$('teks').value;
 if(!Object.keys(G).length){say('msg2','Belum ada huruf yang kamu tulis. Mulai dari tab "1. Tulis huruf".','er');return}
 if(!text.trim()){say('msg2','Isi teksnya dulu.','er');return}
-say('msg2','Sedang membuat...');
+say('msg2','Sedang membuat...');await prepS();
 const xh=+$('ukuran').value,kertas=$('kertas').value,ls=kertas==='folio'?26.6:+$('jarak').value,vr=$('variasi').value/100,color=$('warna').value;
-const fol=kertas==='folio',efek=$('efek').checked,s0=(fol?xh*.8:xh)/60,W=794,H=fol?1218:1123,L=fol?46:78,R=W-30,T=fol?137:90,B=fol?1160:H-50,miss=new Set(),last={};
+const fol=kertas==='folio',efek=$('efek').checked,s0=(fol?xh*.8:xh)/60,W=794,H=fol?1218:1123,L=fol?46:78,R=W-30,T=fol?137:90,B=fol?1160:H-50,miss=new Set(),last={},GP=[-.2,-.09,.12,.3][+$('rapat').value],SP=[.5,.7,.9,1.1][+$('rapat').value];ST.xp=60*s0;ST.color=color;ST.hc=$('wstab').value;ST.efek=efek;
 async function mk(ch){
 const vs=G[ch];const sc=s0*(1+(Math.random()-.5)*.12*vr);let g=null,w;
 if(vs&&vs.length){let i=Math.floor(Math.random()*vs.length);if(vs.length>1&&i===last[ch])i=(i+1+Math.floor(Math.random()*(vs.length-1)))%vs.length;last[ch]=i;g=await getG(vs[i],color);w=g.width*sc}
 else{miss.add(ch);w=xh*.6}
-return{ch,g,w,sc,dy:(Math.random()-.5)*3*vr,rot:(Math.random()-.5)*.1*vr,gap:xh*.12*(1+(Math.random()-.5)*.8*vr)};
+return{ch,g,w,sc,dy:(Math.random()-.5)*3*vr,rot:(Math.random()-.5)*.1*vr,gap:xh*GP*(1+(Math.random()-.5)*.8*vr)};
 }
-const lines=[];
-for(const p of text.split('\n')){
-let line=[],x=L;
+const lines=[];let uS=0,hS=0;
+for(const {p,al} of parseAl(text)){
+let line=[],x=L;line.al=al;
 for(const w of p.split(' ')){
-if(!w){x+=xh*.9;continue}
+if(!w){x+=xh*SP;continue}
 const its=[];let ww=0;
-for(const ch of w){const it=await mk(ch);its.push(it);ww+=it.w+it.gap}
-if(line.length&&x+ww>R){lines.push(line);line=[];x=L}
+for(const ch of w){if(ch>='\uE000'&&ch<='\uE003'){if(ch==='\uE000')uS=1;else if(ch==='\uE001')uS=0;else if(ch==='\uE002')hS=1;else hS=0;continue}const it=await mk(ch);it.u=uS;it.h=hS;its.push(it);ww+=it.w+it.gap}
+if(line.length&&x+ww>R){lines.push(line);line=[];line.al=al;x=L}
 for(const it of its){line.push({it,x});x+=it.w+it.gap}
-x+=xh*.9*(1+(Math.random()-.5)*.5*vr);
+x+=xh*SP*(1+(Math.random()-.5)*.5*vr);
 }
 lines.push(line);
 }
@@ -234,13 +317,15 @@ if(kertas==='kotak'){for(let x=L-12;x<W;x+=ls){c.beginPath();c.moveTo(x,T+4-ls);
 else{c.strokeStyle='#e9a3a3';c.beginPath();c.moveTo(L-14,0);c.lineTo(L-14,H);c.stroke()}}
 lines.slice(p*per,(p+1)*per).forEach((line,i)=>{
 const base=T+i*ls+(Math.random()-.5)*1.6*vr;
-for(const{it,x}of line){
+let off=0;if(line.length&&line.al){const a=line[0].x,b=line[line.length-1].x+line[line.length-1].it.w;off=line.al==='c'?(L+R)/2-(a+b)/2:R-b}
+hl(c,line,off,base);for(const{it,x:x0}of line){const x=x0+off;
 if(it.g){c.save();c.translate(x,base+it.dy);c.rotate(it.rot);if(efek){c.globalCompositeOperation='multiply';c.globalAlpha=.8+Math.random()*.2}c.drawImage(efek?pen(it.g):it.g,0,-210*it.sc,it.g.width*it.sc,300*it.sc);c.restore()}
 else if(it.ch.trim()){c.fillStyle=color;c.font=(xh*2)+'px cursive';c.fillText(it.ch,x,base)}
-}});
+}
+under(c,line,off,base);});
 const im=document.createElement('img');im.src=(efek?scan(cv):cv).toDataURL(efek?'image/jpeg':'image/png',.92);im.alt='Halaman '+(p+1)+' tulisan tangan';
 const cap=document.createElement('p');cap.className='msg';cap.textContent='Halaman '+(p+1)+' (tekan lama atau klik kanan gambar untuk menyimpan)';
-const dl=document.createElement('a');dl.href=im.src;dl.download='tulisan-halaman-'+(p+1)+(efek?'.jpg':'.png');dl.textContent='Unduh halaman '+(p+1);dl.className='dl';$('hasil').append(cap,dl,im);
+const dl=document.createElement('a');dl.href=im.src;dl.download='tulisan-halaman-'+(p+1)+(efek?'.jpg':'.png');dl.textContent='Unduh halaman '+(p+1);dl.className='dl';if(p===0){im.classList.add('pre');setTimeout(()=>im.classList.add('rev'),30)}if(p===0)setTimeout(()=>$('hasil').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}),60);$('hasil').append(cap,dl,im);
 }
 if(miss.size)say('msg2','Selesai. Karakter ini belum kamu tulis, jadi dipakai huruf pengganti: '+[...miss].join(' ')+'. Tulis dulu di tab 1 supaya lebih natural.','er');
 else say('msg2','Selesai. Tekan buat lagi untuk hasil dengan variasi huruf yang berbeda.','ok');
@@ -306,7 +391,7 @@ const gc=document.createElement('canvas');gc.width=gw;gc.height=300;const gx=gc.
 for(let j=0;j<300;j++)for(let i=0;i<gw;i++)id.data[(j*gw+i)*4+3]=A[j*300+x0+i];
 gx.putImageData(id,0,0);
 if(rep&&!cleared.has(q.ch)){delete G[q.ch];cleared.add(q.ch)}
-(G[q.ch]=G[q.ch]||[]).push({u:gc.toDataURL('image/png'),w:gw});ok++;}
+(G[q.ch]=G[q.ch]||[]).push(normG(gc,q.ch));ok++;}
 if(k%6===0){say('msg3','Membaca... '+(k-pg*PER+1)+' dari '+Math.min(PER,CH.length*NV-pg*PER));await new Promise(r=>setTimeout(r))}
 }
 simpanData();all();
@@ -354,6 +439,114 @@ return new Blob(parts,{type:'application/pdf'})}
 async function unduhPDF(){if(TPLC.length)unduh(await bikinPDF(TPLC),'lembar-tulis.pdf')}
 $('dlimg').onclick=async()=>{if(!TPLC.length){say('msg3','Tekan Buat lembar dulu.','er');return}
 for(let i=0;i<TPLC.length;i++){const b=await new Promise(r=>TPLC[i].toBlob(r,'image/png'));unduh(b,'lembar-tulis-'+(i+1)+'.png');await new Promise(r=>setTimeout(r,700))}};
+function parseAl(t){t=t.replace(/\[garis\]/g,'\uE000').replace(/\[\/garis\]/g,'\uE001').replace(/\[stabilo\]/g,'\uE002').replace(/\[\/stabilo\]/g,'\uE003');const tk=t.split(/(\[\/?(?:tengah|kanan)\])/),out=[];let al;
+for(let i=0;i<tk.length;i++){const s=tk[i];
+if(s==='[tengah]'){al='c';continue}if(s==='[kanan]'){al='r';continue}if(s==='[/tengah]'||s==='[/kanan]'){al=undefined;continue}
+if(s===''&&tk.length>1)continue;
+const ps=s.split('\n');if(i>0&&ps.length>1&&ps[0]==='')ps.shift();if(i<tk.length-1&&ps.length>1&&ps[ps.length-1]==='')ps.pop();
+ps.forEach(p=>out.push({p,al}))}
+return out}
+function bungkus(a){const t=$('teks'),v=t.value,s=t.selectionStart,e=t.selectionEnd;
+if(s===e){say('msg2','Sorot dulu teks yang mau diatur.','er');return}
+const pre=s>0&&v[s-1]!=='\n'?'\n':'',post=e<v.length&&v[e]!=='\n'?'\n':'';
+t.value=v.slice(0,s)+pre+'['+a+']'+v.slice(s,e)+'[/'+a+']'+post+v.slice(e);t.focus()}
+$('ctr').onclick=()=>bungkus('tengah');$('rgt').onclick=()=>bungkus('kanan');
+const ST={xp:13,color:'#000000',hc:'255,226,40',efek:false};
+function segs(line,k,off){const r=[];let s=null;for(const q of line){if(q.it[k]){const a=q.x+off;if(s)s.b=a+q.it.w;else s={a,b:a+q.it.w}}else if(s){r.push(s);s=null}}if(s)r.push(s);return r}
+function hl(c,line,off,base){if(!line.length)return;for(const s of segs(line,'h',off)){
+const sv=S.stabilo.length?S.stabilo[Math.floor(Math.random()*S.stabilo.length)]:null;
+if(sv&&IMG[sv.u]){c.save();if(ST.efek)c.globalCompositeOperation='multiply';c.globalAlpha=.55;stamp(c,sv,tintS(sv,'rgb('+ST.hc+')'),s.a-4,base-ST.xp*.62,s.b-s.a+8,ST.xp*2.25);c.restore();continue}
+const a=s.a-4,b=s.b+4,t0=base-ST.xp*1.75,t1=base+ST.xp*.5,tl=(Math.random()-.5)*2,n=Math.max(2,Math.round((b-a)/14));
+c.save();if(ST.efek)c.globalCompositeOperation='multiply';
+for(let pass=0;pass<2;pass++){
+c.fillStyle='rgba('+ST.hc+','+(pass?.22:.5)+')';c.beginPath();
+const dy=pass*(1+Math.random()*1.5);
+c.moveTo(a,t0+dy);
+for(let i=1;i<=n;i++)c.lineTo(a+(b-a)*i/n,t0+dy+tl*i/n*2+(Math.random()-.5)*1.4);
+c.quadraticCurveTo(b+5,(t0+t1)/2+dy,b+tl*2,t1+dy+tl*2);
+for(let i=n;i>=0;i--)c.lineTo(a+(b-a)*i/n,t1+dy+tl*i/n*2+(Math.random()-.5)*1.4);
+c.quadraticCurveTo(a-5,(t0+t1)/2+dy,a,t0+dy);
+c.fill()}
+c.restore()}}
+function under(c,line,off,base){if(!line.length)return;const r=ST.color.match(/\w\w/g).map(h=>parseInt(h,16)).join(',');
+for(const s of segs(line,'u',off)){
+const sv=S.garis.length?S.garis[Math.floor(Math.random()*S.garis.length)]:null;
+if(sv&&IMG[sv.u]){c.save();if(ST.efek)c.globalCompositeOperation='multiply';c.globalAlpha=.85+Math.random()*.15;stamp(c,sv,tintS(sv,ST.color),s.a-2,base+ST.xp*.45,s.b-s.a+6,sv.h*ST.xp/16);c.restore();continue}
+const a=s.a-2,b=s.b+4,y0=base+ST.xp*.45+(Math.random()-.3)*.6,tl=(Math.random()-.5)*1.6,n=Math.max(2,Math.round((b-a)/10));
+const g=c.createLinearGradient(a,0,b,0);
+g.addColorStop(0,'rgba('+r+',.5)');g.addColorStop(.12,'rgba('+r+',.95)');g.addColorStop(.88,'rgba('+r+',.95)');g.addColorStop(1,'rgba('+r+',.45)');
+c.save();if(ST.efek)c.globalCompositeOperation='multiply';
+c.strokeStyle=g;c.lineCap='round';c.lineJoin='round';c.lineWidth=1.1+Math.random()*.6;
+c.beginPath();c.moveTo(a,y0);for(let i=1;i<=n;i++)c.lineTo(a+(b-a)*i/n,y0+tl*i/n+(Math.random()-.5)*.8);
+c.stroke();c.restore()}}
+function balut(a){const t=$('teks'),v=t.value,s=t.selectionStart,e=t.selectionEnd;
+if(s===e){say('msg2','Sorot dulu teks yang mau diberi garis bawah atau stabilo.','er');return}
+t.value=v.slice(0,s)+'['+a+']'+v.slice(s,e)+'[/'+a+']'+v.slice(e);t.focus()}
+$('gbw').onclick=()=>balut('garis');$('stb').onclick=()=>balut('stabilo');
+let S={garis:[],stabilo:[]};try{const o=JSON.parse(localStorage.getItem('tt2')||'null');if(o&&o.garis&&o.stabilo)S=o}catch(e){}
+const IMG={},TS={};
+function saveS(){try{localStorage.setItem('tt2',JSON.stringify(S))}catch(e){say('msg4','Penyimpanan penuh atau tidak tersedia.','er')}}
+async function prepS(){for(const k of ['garis','stabilo'])for(const v of S[k]){if(!IMG[v.u]){const im=new Image();im.src=v.u;try{await im.decode();IMG[v.u]=im}catch(e){}}}}
+function tintS(v,col){const k=col+v.u;if(TS[k])return TS[k];const c=document.createElement('canvas');c.width=v.w;c.height=v.h;const x=c.getContext('2d');x.drawImage(IMG[v.u],0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,v.w,v.h);return TS[k]=c}
+function stamp(c,v,tc,x,yc,W,H){const cap=Math.min(Math.round(v.w*.2),Math.floor(v.w/2)-1),cw=cap*H/v.h,y=yc-H/2;
+if(W<=2*cw+2){c.drawImage(tc,x,y,W,H);return}
+c.drawImage(tc,0,0,cap,v.h,x,y,cw,H);c.drawImage(tc,cap,0,v.w-2*cap,v.h,x+cw,y,W-2*cw,H);c.drawImage(tc,v.w-cap,0,cap,v.h,x+W-cw,y,cw,H)}
+const ink2=$('ink2'),i2=ink2.getContext('2d');i2.lineCap='round';i2.lineJoin='round';i2.strokeStyle='#000';i2.fillStyle='#000';
+let d2=false,x2=0,y2=0;
+const lw2=()=>$('mode2').value==='stabilo'?34:3;
+function pos2(e){const r=ink2.getBoundingClientRect();return[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*140/r.height]}
+ink2.onpointerdown=e=>{d2=true;ink2.setPointerCapture(e.pointerId);[x2,y2]=pos2(e);i2.beginPath();i2.arc(x2,y2,lw2()/2,0,7);i2.fill();e.preventDefault()};
+ink2.onpointermove=e=>{if(!d2)return;const[x,y]=pos2(e);i2.lineWidth=lw2();i2.beginPath();i2.moveTo(x2,y2);i2.lineTo(x,y);i2.stroke();x2=x;y2=y};
+ink2.onpointerup=ink2.onpointercancel=()=>{d2=false};
+$('hp2').onclick=()=>{i2.clearRect(0,0,600,140);say('msg4','')};
+$('sv2').onclick=()=>{const k=$('mode2').value,d=i2.getImageData(0,0,600,140).data;let a=600,b=-1,c0=140,e0=-1;
+for(let y=0;y<140;y++)for(let x=0;x<600;x++)if(d[(y*600+x)*4+3]>20){if(x<a)a=x;if(x>b)b=x;if(y<c0)c0=y;if(y>e0)e0=y}
+if(b<0){say('msg4','Kotaknya masih kosong. Gambar dulu.','er');return}
+if(b-a<40){say('msg4','Garisnya terlalu pendek. Tarik lebih panjang.','er');return}
+const w=b-a+1,h=e0-c0+1,c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(ink2,a,c0,w,h,0,0,w,h);
+S[k].push({u:c.toDataURL('image/png'),w,h});saveS();i2.clearRect(0,0,600,140);say('msg4','Tersimpan. Gambar lagi untuk variasi berikutnya.','ok');flash($('sv2'),'Tersimpan ✓');list2()};
+function list2(){const k=$('mode2').value;$('vs2').innerHTML='';S[k].forEach((v,i)=>{const d=document.createElement('div');d.style.cssText='position:relative;background:#fff;border:1px solid var(--ln);border-radius:8px;width:130px;height:46px;padding:3px';
+const im=document.createElement('img');im.src=v.u;im.alt='Variasi '+(i+1);im.style.cssText='width:100%;height:100%;object-fit:contain';
+const x=document.createElement('button');x.textContent='×';x.setAttribute('aria-label','Hapus variasi '+(i+1));x.style.cssText='position:absolute;top:-8px;right:-8px;padding:0;width:22px;height:22px;border-radius:50%;line-height:1;font-size:13px';
+x.onclick=()=>{S[k].splice(i,1);saveS();list2()};d.append(im,x);$('vs2').appendChild(d)})}
+$('mode2').onchange=list2;list2();
+const XS='acemnorsuvwxz',AS='bdfhkl',DS='gpqy';
+function spec(ch){if(XS.includes(ch))return[150,60];if(AS.includes(ch))return[90,120];if(ch==='t')return[110,100];if(ch==='i')return[105,105];if(DS.includes(ch))return[150,115];if(ch==='j')return[105,160];if(/[A-Z]/.test(ch)||ch==='!'||ch==='?')return[90,120];if(/[0-9]/.test(ch))return[95,115];return null}
+function normG(src,ch){
+const sw=src.width,sh=src.height,sd=src.getContext('2d').getImageData(0,0,sw,sh).data,pts=[];
+for(let y=0;y<sh;y++)for(let x=0;x<sw;x++)if(sd[(y*sw+x)*4+3]>100)pts.push(x,y);
+if(!pts.length)return{u:src.toDataURL('image/png'),w:src.width};
+let bk=0;
+if(pts.length>400){let best=-1,base=0;const H=new Float64Array(1200);
+for(let k=-.3;k<=.301;k+=.05){H.fill(0);for(let i=0;i<pts.length;i+=2)H[Math.round(pts[i]-k*(pts[i+1]-210))+300]++;let sc=0;for(let j=0;j<1200;j++)sc+=H[j]*H[j];if(Math.abs(k)<.001)base=sc;if(sc>best){best=sc;bk=k}}
+if(best<base*1.1)bk=0}
+const T=document.createElement('canvas');T.width=sw+240;T.height=sh;const tx=T.getContext('2d',{willReadFrequently:true});
+tx.setTransform(1,0,-bk,1,bk*210+120,0);tx.drawImage(src,0,0);
+const td=tx.getImageData(0,0,T.width,sh).data;let mnx=1e9,mxx=-1,mny=1e9,mxy=-1;
+for(let y=0;y<sh;y++)for(let x=0;x<T.width;x++)if(td[(y*T.width+x)*4+3]>100){if(x<mnx)mnx=x;if(x>mxx)mxx=x;if(y<mny)mny=y;if(y>mxy)mxy=y}
+const bw=mxx-mnx+1,bh=mxy-mny+1,sp=spec(ch);let s=1,ty=mny;
+if(sp){s=Math.min(2.5,Math.max(.4,sp[1]/bh));ty=sp[0]}
+const gw=Math.max(12,Math.round(bw*s)+12),O=document.createElement('canvas');O.width=gw;O.height=300;const ox=O.getContext('2d');
+ox.imageSmoothingQuality='high';ox.drawImage(T,mnx,mny,bw,bh,6,ty,bw*s,bh*s);
+const id=ox.getImageData(0,0,gw,300),A=new Uint8ClampedArray(gw*300);for(let i=0;i<A.length;i++)A[i]=id.data[i*4+3];
+for(let n=0;n<3;n++){const wc=strokeW(A,gw,300);if(Math.abs(wc-7)<=1.5)break;morph(A,gw,300,wc>7?-Math.max(1,Math.round((wc-7)/2)):Math.max(1,Math.round((7-wc)/2)))}
+for(let i=0;i<A.length;i++){id.data[i*4]=0;id.data[i*4+1]=0;id.data[i*4+2]=0;id.data[i*4+3]=A[i]}
+ox.putImageData(id,0,0);
+return{u:O.toDataURL('image/png'),w:gw}}
+function strokeW(A,w,h){const hr=new Uint16Array(w*h),vr=new Uint16Array(w*h);
+for(let y=0;y<h;y++){let x=0;while(x<w){if(A[y*w+x]>128){let e=x;while(e<w&&A[y*w+e]>128)e++;for(let k=x;k<e;k++)hr[y*w+k]=e-x;x=e}else x++}}
+for(let x=0;x<w;x++){let y=0;while(y<h){if(A[y*w+x]>128){let e=y;while(e<h&&A[e*w+x]>128)e++;for(let k=y;k<e;k++)vr[k*w+x]=e-y;y=e}else y++}}
+const hs=new Uint32Array(400);let n=0;for(let i=0;i<w*h;i++)if(A[i]>128){hs[Math.min(399,Math.min(hr[i],vr[i]))]++;n++}
+let s=0;for(let i=0;i<400;i++){s+=hs[i];if(s>=n/2)return i}return 7}
+function morph(A,w,h,d){const er=d<0;for(let p=0;p<Math.abs(d);p++){const B=A.slice();for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,v=B[i],l=x>0?B[i-1]:0,r=x<w-1?B[i+1]:0,u=y>0?B[i-w]:0,dn=y<h-1?B[i+w]:0;A[i]=er?Math.min(v,l,r,u,dn):Math.max(v,l,r,u,dn)}}}
+$('rpk').onclick=async()=>{say('stat','Merapikan...');let n=0;
+for(const ch of Object.keys(G)){for(const v of G[ch]){const im=new Image();im.src=v.u;try{await im.decode()}catch(e){continue}
+const c=document.createElement('canvas');c.width=im.naturalWidth||v.w;c.height=300;c.getContext('2d').drawImage(im,0,0);
+const r=normG(c,ch);v.u=r.u;v.w=r.w;n++}}
+simpanData();all();say('stat',n+' variasi huruf dirapikan.','ok')};
+let popNext=false;
+function flash(b,t){const o=b.dataset.o||b.textContent;b.dataset.o=o;b.textContent=t;b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1300)}
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rev');io.unobserve(e.target)}}),{threshold:.12}):null;
 all();
 </script>
 </body>
